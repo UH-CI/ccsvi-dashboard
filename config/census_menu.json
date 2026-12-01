@@ -160,6 +160,14 @@
           "label": "Severe Housing Cost Burden - Owners",
           "calculationDescription": "Percentage of homeowner households spending 50% or more of household income on housing costs, among homeowner households whose housing cost burden could be computed.",
           "description": "<NEEDS DESCRIPTION>"
+        },
+        {
+          "key": "severe_cost_burden_all",
+          "dataset": "household_cost_burden",
+          "metric": "Households Paying 50 Percent or More (calc.)",
+          "label": "Severe Housing Cost Burden - All Households",
+          "calculationDescription": "Percentage of households spending 50% or more of household income on housing costs, among households whose housing cost burden could be computed.",
+          "description": "<NEEDS DESCRIPTION>"
         }
       ]
     },

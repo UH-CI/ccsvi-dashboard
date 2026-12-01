@@ -381,6 +381,24 @@
       ]
     },
     {
+      "alias": "household_cost_burden",
+      "combines": ["renter_cost_burden", "owner_cost_burden"],
+      "label": "Housing costs as a percentage of household income, renters and owners (severe cost burden)",
+      "universe": "Occupied housing units",
+      "hawaiian_homelands": false,
+      "percent_denominator": "Households With Computed Burden (calc.)",
+      "totals": [
+        {
+          "name": "Households With Computed Burden",
+          "columns": ["Renter Households With Computed Burden", "Owner Households With Computed Burden"]
+        },
+        {
+          "name": "Households Paying 50 Percent or More",
+          "columns": ["Renters Paying 50 Percent or More", "Owners Paying 50 Percent or More"]
+        }
+      ]
+    },
+    {
       "key": "census_hawaiian_homelands",
       "alias": "census_hawaiian_homelands",
       "original_file_path": "All Exposures/census/JPL/census_hawaiian_homelands/ACSST5Y2024.S0601-Data.csv",

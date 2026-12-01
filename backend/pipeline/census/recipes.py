@@ -8,7 +8,7 @@ a table they are given, so order does not matter.
 
 import pandas as pd
 
-from .csv_format import CALC, ESTIMATE_PREFIX, moe_column_name
+from .csv_format import CALC, moe_column_name
 
 
 # The raw column with exactly this name; stops if the table has none
@@ -19,13 +19,9 @@ def _column(df: pd.DataFrame, name: str):
     raise ValueError(f"Raw table has no column {name!r}")
 
 
-# Finds the "Margin of Error!!..." column matching an estimate column, if the source has one
+# Finds the "Margin of Error!!..." column matching an estimate or calculated column, if the source has one
 def _moe_col_for(df: pd.DataFrame, estimate_col):
-    alias = estimate_col[1]
-    if not alias.startswith(ESTIMATE_PREFIX):
-        return None
-
-    moe_alias = moe_column_name(alias)
+    moe_alias = moe_column_name(estimate_col[1])
     for col in df.columns:
         if len(col) == 2 and col[1] == moe_alias:
             return col
@@ -176,6 +172,19 @@ def recipe_employment_status(df: pd.DataFrame) -> dict:
     _carry_with_moe(not_in_labor_force_df, df, not_in_labor_force)
 
     return {"unemployed": unemployed_df, "not_in_labor_force": not_in_labor_force_df}
+
+
+# Puts datasets' cleaned tables side by side, matching rows by place rather than position; stops if they cover different places or share a column
+def join_tables(tables: dict) -> pd.DataFrame:
+    place_cols = list(next(iter(tables.values())).columns[:2])
+    indexed = {name: table.set_index(place_cols) for name, table in tables.items()}
+    places = [set(table.index) for table in indexed.values()]
+    if any(p != places[0] for p in places):
+        raise ValueError(f"Can't join {list(tables)}: they cover different places")
+    columns = [col for table in indexed.values() for col in table.columns]
+    if shared := sorted({col[1] for col in columns if columns.count(col) > 1}):
+        raise ValueError(f"Can't join {list(tables)}: they share columns {shared}")
+    return pd.concat(indexed.values(), axis=1).reset_index()
 
 
 # Datasets cleaned by code, by alias; a recipe returns one table, or {output file name: table}
