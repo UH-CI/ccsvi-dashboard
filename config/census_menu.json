@@ -135,7 +135,7 @@
           "metric": "In labor force: Civilian labor force: Unemployed",
           "label": "Unemployed",
           "calculationDescription": "Percentage of the civilian labor force that is unemployed.",
-          "description": "People who want work but can't find it may lack steady income to prepare for or recover from hazards."
+          "description": "People who want work but can't find it."
         },
         {
           "key": "not_in_labor_force",
@@ -143,7 +143,23 @@
           "metric": "Not in labor force",
           "label": "Not in Labor Force",
           "calculationDescription": "Percentage of civilians aged 16 and over who are neither working nor looking for work.",
-          "description": "Includes retirees, students, caregivers and people unable to work, who may rely on fixed or limited income."
+          "description": "Includes retirees, students, caregivers and people unable to work."
+        },
+        {
+          "key": "severe_cost_burden_renters",
+          "dataset": "renter_cost_burden",
+          "metric": "Renters Paying 50 Percent or More (calc.)",
+          "label": "Severe Housing Cost Burden - Renters",
+          "calculationDescription": "Percentage of renter households spending 50% or more of household income on rent and utilities, among renter households whose housing cost burden could be computed.",
+          "description": "<NEEDS DESCRIPTION>"
+        },
+        {
+          "key": "severe_cost_burden_owners",
+          "dataset": "owner_cost_burden",
+          "metric": "Owners Paying 50 Percent or More (calc.)",
+          "label": "Severe Housing Cost Burden - Owners",
+          "calculationDescription": "Percentage of homeowner households spending 50% or more of household income on housing costs, among homeowner households whose housing cost burden could be computed.",
+          "description": "<NEEDS DESCRIPTION>"
         }
       ]
     },

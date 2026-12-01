@@ -46,6 +46,10 @@ SELECT
     MAX(CASE WHEN m.has_percentage THEN mv.percentage ELSE mv.absolute END)
         FILTER (WHERE m.key = 'not_in_labor_force') AS not_in_labor_force,
     MAX(CASE WHEN m.has_percentage THEN mv.percentage ELSE mv.absolute END)
+        FILTER (WHERE m.key = 'severe_cost_burden_renters') AS severe_cost_burden_renters,
+    MAX(CASE WHEN m.has_percentage THEN mv.percentage ELSE mv.absolute END)
+        FILTER (WHERE m.key = 'severe_cost_burden_owners') AS severe_cost_burden_owners,
+    MAX(CASE WHEN m.has_percentage THEN mv.percentage ELSE mv.absolute END)
         FILTER (WHERE m.key = 'under_5_male') AS under_5_male,
     MAX(CASE WHEN m.has_percentage THEN mv.percentage ELSE mv.absolute END)
         FILTER (WHERE m.key = 'under_5_female') AS under_5_female,

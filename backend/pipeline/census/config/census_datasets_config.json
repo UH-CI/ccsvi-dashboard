@@ -307,6 +307,80 @@
       ]
     },
     {
+      "key": "gross_rent_as_a_percentage_of_household_income",
+      "alias": "renter_cost_burden",
+      "original_file_path": "All Exposures/census/JPL/renter_cost_burden/ACSDT5Y2024.B25070-Data.csv",
+      "official_table_title": "Gross Rent as a Percentage of Household Income in the Past 12 Months",
+      "label": "Gross rent as a percentage of household income (severe renter cost burden)",
+      "universe": "Renter-occupied housing units",
+      "hawaiian_homelands": false,
+      "percent_denominator": "Renter Households With Computed Burden (calc.)",
+      "totals": [
+        {
+          "name": "Renter Households With Computed Burden",
+          "columns": [
+            "Estimate!!Total:!!Less than 10.0 percent",
+            "Estimate!!Total:!!10.0 to 14.9 percent",
+            "Estimate!!Total:!!15.0 to 19.9 percent",
+            "Estimate!!Total:!!20.0 to 24.9 percent",
+            "Estimate!!Total:!!25.0 to 29.9 percent",
+            "Estimate!!Total:!!30.0 to 34.9 percent",
+            "Estimate!!Total:!!35.0 to 39.9 percent",
+            "Estimate!!Total:!!40.0 to 49.9 percent",
+            "Estimate!!Total:!!50.0 percent or more"
+          ]
+        },
+        {
+          "name": "Renters Paying 50 Percent or More",
+          "columns": [
+            "Estimate!!Total:!!50.0 percent or more"
+          ]
+        }
+      ]
+    },
+    {
+      "key": "mortgage_status_by_owner_costs_as_a_percentage_of_household_income",
+      "alias": "owner_cost_burden",
+      "original_file_path": "All Exposures/census/JPL/owner_cost_burden/ACSDT5Y2024.B25091-Data.csv",
+      "official_table_title": "Mortgage Status by Selected Monthly Owner Costs as a Percentage of Household Income in the Past 12 Months",
+      "label": "Owner costs as a percentage of household income (severe owner cost burden)",
+      "universe": "Owner-occupied housing units",
+      "hawaiian_homelands": false,
+      "percent_denominator": "Owner Households With Computed Burden (calc.)",
+      "totals": [
+        {
+          "name": "Owner Households With Computed Burden",
+          "columns": [
+            "Estimate!!Total:!!Housing units with a mortgage:!!Less than 10.0 percent",
+            "Estimate!!Total:!!Housing units with a mortgage:!!10.0 to 14.9 percent",
+            "Estimate!!Total:!!Housing units with a mortgage:!!15.0 to 19.9 percent",
+            "Estimate!!Total:!!Housing units with a mortgage:!!20.0 to 24.9 percent",
+            "Estimate!!Total:!!Housing units with a mortgage:!!25.0 to 29.9 percent",
+            "Estimate!!Total:!!Housing units with a mortgage:!!30.0 to 34.9 percent",
+            "Estimate!!Total:!!Housing units with a mortgage:!!35.0 to 39.9 percent",
+            "Estimate!!Total:!!Housing units with a mortgage:!!40.0 to 49.9 percent",
+            "Estimate!!Total:!!Housing units with a mortgage:!!50.0 percent or more",
+            "Estimate!!Total:!!Housing units without a mortgage:!!Less than 10.0 percent",
+            "Estimate!!Total:!!Housing units without a mortgage:!!10.0 to 14.9 percent",
+            "Estimate!!Total:!!Housing units without a mortgage:!!15.0 to 19.9 percent",
+            "Estimate!!Total:!!Housing units without a mortgage:!!20.0 to 24.9 percent",
+            "Estimate!!Total:!!Housing units without a mortgage:!!25.0 to 29.9 percent",
+            "Estimate!!Total:!!Housing units without a mortgage:!!30.0 to 34.9 percent",
+            "Estimate!!Total:!!Housing units without a mortgage:!!35.0 to 39.9 percent",
+            "Estimate!!Total:!!Housing units without a mortgage:!!40.0 to 49.9 percent",
+            "Estimate!!Total:!!Housing units without a mortgage:!!50.0 percent or more"
+          ]
+        },
+        {
+          "name": "Owners Paying 50 Percent or More",
+          "columns": [
+            "Estimate!!Total:!!Housing units with a mortgage:!!50.0 percent or more",
+            "Estimate!!Total:!!Housing units without a mortgage:!!50.0 percent or more"
+          ]
+        }
+      ]
+    },
+    {
       "key": "census_hawaiian_homelands",
       "alias": "census_hawaiian_homelands",
       "original_file_path": "All Exposures/census/JPL/census_hawaiian_homelands/ACSST5Y2024.S0601-Data.csv",

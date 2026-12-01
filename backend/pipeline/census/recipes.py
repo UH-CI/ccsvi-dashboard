@@ -8,7 +8,7 @@ a table they are given, so order does not matter.
 
 import pandas as pd
 
-from .csv_format import ESTIMATE_PREFIX, moe_column_name
+from .csv_format import CALC, ESTIMATE_PREFIX, moe_column_name
 
 
 # The raw column with exactly this name; stops if the table has none
@@ -92,10 +92,10 @@ def _add_total(target_df: pd.DataFrame, df: pd.DataFrame, name: str, estimate_co
     target_df[("CALCULATED", moe_column_name(name))] = _sum_moe(df, estimate_cols)
 
 
-# Builds a dataset from its config totals: place columns, the denominator column, then each total; keep_raw_columns puts the totals first and keeps every raw column after them
+# Builds a dataset from its config totals: place columns, the denominator column (unless it is one of the totals), then each total; keep_raw_columns puts the totals first and keeps every raw column after them
 def add_totals(df: pd.DataFrame, totals: list, denominator: str, keep_raw_columns: bool) -> pd.DataFrame:
     cleaned_df = df.iloc[:, :2].copy()
-    if not keep_raw_columns:
+    if not keep_raw_columns and denominator not in [total["name"] + CALC for total in totals]:
         _carry_with_moe(cleaned_df, df, _column(df, denominator))
 
     for total in totals:
