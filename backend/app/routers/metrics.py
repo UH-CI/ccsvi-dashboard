@@ -63,9 +63,11 @@ async def get_metric_values(conn: ConnDep, key: str) -> Any:
                mv.margin_of_error::float,
                mv.percentage::float,
                mv.moe_percentage_points::float,
+               mv.cv_percentage::float,
                mv.cv::float,
                mv.moe_derived,
-               m.has_moe
+               m.has_moe,
+               m.has_percentage
         FROM metric_values mv
         JOIN metrics m ON m.id = mv.metric_id
         WHERE m.key = $1
@@ -80,7 +82,12 @@ async def get_metric_values(conn: ConnDep, key: str) -> Any:
             "margin_of_error": row["margin_of_error"],
             "percentage": row["percentage"],
             "moe_percentage_points": row["moe_percentage_points"],
-            "reliability": reliability(row["absolute"], row["margin_of_error"], row["cv"], row["has_moe"]),
+            # A percentage metric is rated on its percentage, a count on its count
+            "reliability": (
+                reliability(row["absolute"], row["moe_percentage_points"], row["cv_percentage"], row["has_moe"])
+                if row["has_percentage"]
+                else reliability(row["absolute"], row["margin_of_error"], row["cv"], row["has_moe"])
+            ),
             "moe_derived": row["moe_derived"],
         }
         for row in rows
