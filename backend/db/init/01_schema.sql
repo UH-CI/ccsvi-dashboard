@@ -50,6 +50,7 @@ CREATE TABLE IF NOT EXISTS metric_values (
     margin_of_error       NUMERIC,
     percentage            NUMERIC,
     moe_percentage_points NUMERIC,
+    cv_percentage         NUMERIC,
     cv                    NUMERIC,
     moe_derived           BOOLEAN,
     PRIMARY KEY (geoid, metric_id)

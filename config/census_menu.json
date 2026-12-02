@@ -107,7 +107,7 @@
         },
         {
           "key": "below_100_fpl_homelands",
-          "dataset": "2022_census_hawaiian_homelands",
+          "dataset": "census_hawaiian_homelands",
           "metric": "POVERTY STATUS IN THE PAST 12 MONTHS Population for whom poverty status is determined Below 100 percent of the poverty level",
           "label": "Hawaiian Homelands - Below 100% Federal Poverty Line",
           "calculationDescription": "Percentage of population on Hawaiian homelands with income below 100% of the federal poverty level.",
@@ -115,7 +115,7 @@
         },
         {
           "key": "below_150_fpl_homelands",
-          "dataset": "2022_census_hawaiian_homelands",
+          "dataset": "census_hawaiian_homelands",
           "metric": "Total Under 150% FPL (calc.)",
           "label": "Hawaiian Homelands - Below 150% Federal Poverty Line",
           "calculationDescription": "Percentage of population on Hawaiian homelands with income below 150% of the federal poverty level.",
@@ -128,6 +128,46 @@
           "label": "Without Health Insurance",
           "calculationDescription": "Percentage of civilian noninstitutionalized population without health insurance.",
           "description": "Uninsured individuals may have reduced access to medical care during and after hazards."
+        },
+        {
+          "key": "unemployed",
+          "dataset": "unemployed",
+          "metric": "In labor force: Civilian labor force: Unemployed",
+          "label": "Unemployed",
+          "calculationDescription": "Percentage of the civilian labor force that is unemployed.",
+          "description": "People who want work but can't find it."
+        },
+        {
+          "key": "not_in_labor_force",
+          "dataset": "not_in_labor_force",
+          "metric": "Not in labor force",
+          "label": "Not in Labor Force",
+          "calculationDescription": "Percentage of civilians aged 16 and over who are neither working nor looking for work.",
+          "description": "Includes retirees, students, caregivers and people unable to work."
+        },
+        {
+          "key": "severe_cost_burden_renters",
+          "dataset": "renter_cost_burden",
+          "metric": "Renters Paying 50 Percent or More (calc.)",
+          "label": "Severe Housing Cost Burden - Renters",
+          "calculationDescription": "Percentage of renter households spending 50% or more of household income on rent and utilities, among renter households whose housing cost burden could be computed.",
+          "description": "<NEEDS DESCRIPTION>"
+        },
+        {
+          "key": "severe_cost_burden_owners",
+          "dataset": "owner_cost_burden",
+          "metric": "Owners Paying 50 Percent or More (calc.)",
+          "label": "Severe Housing Cost Burden - Owners",
+          "calculationDescription": "Percentage of homeowner households spending 50% or more of household income on housing costs, among homeowner households whose housing cost burden could be computed.",
+          "description": "<NEEDS DESCRIPTION>"
+        },
+        {
+          "key": "severe_cost_burden_all",
+          "dataset": "household_cost_burden",
+          "metric": "Households Paying 50 Percent or More (calc.)",
+          "label": "Severe Housing Cost Burden - All Households",
+          "calculationDescription": "Percentage of households spending 50% or more of household income on housing costs, among households whose housing cost burden could be computed.",
+          "description": "<NEEDS DESCRIPTION>"
         }
       ]
     },
@@ -220,7 +260,7 @@
         },
         {
           "key": "under_5_homelands",
-          "dataset": "2022_census_hawaiian_homelands",
+          "dataset": "census_hawaiian_homelands",
           "metric": "Total Population Under 5 (calc.)",
           "label": "Hawaiian Homelands - Aged 5 Years and Under",
           "calculationDescription": "Percentage of population under the age of 5 living on Hawaiian homelands.",
@@ -228,7 +268,7 @@
         },
         {
           "key": "under_18_homelands",
-          "dataset": "2022_census_hawaiian_homelands",
+          "dataset": "census_hawaiian_homelands",
           "metric": "Total Population Under 18 (calc.)",
           "label": "Hawaiian Homelands - Aged 17 Years and Under",
           "calculationDescription": "Percentage of population under the age of 18 living on Hawaiian homelands.",
@@ -236,7 +276,7 @@
         },
         {
           "key": "over_65_homelands",
-          "dataset": "2022_census_hawaiian_homelands",
+          "dataset": "census_hawaiian_homelands",
           "metric": "Total Population Over 65 (calc.)",
           "label": "Hawaiian Homelands - Aged 65 Years and Older",
           "calculationDescription": "Percentage of population aged 65 and over living on Hawaiian homelands.",
@@ -299,7 +339,7 @@
         },
         {
           "key": "limited_english_homelands",
-          "dataset": "2022_census_hawaiian_homelands",
+          "dataset": "census_hawaiian_homelands",
           "metric": "LANGUAGE SPOKEN AT HOME AND ABILITY TO SPEAK ENGLISH Population 5 years and over Speak language other than English Speak English less than very well",
           "label": "Hawaiian Homelands - Limited English Proficiency",
           "calculationDescription": "Percentage of households on Hawaiian homelands with limited English proficiency.",
@@ -327,6 +367,14 @@
           "label": "Households Without a Computer or Smartphone",
           "calculationDescription": "Percentage of households without a computer or smartphone.",
           "description": "Limited access to digital devices can reduce access to information and resources for hazard preparedness, response, and recovery."
+        },
+        {
+          "key": "no_vehicle",
+          "dataset": "tenure_by_vehicles",
+          "metric": "Households Without a Vehicle (calc.)",
+          "label": "Households Without a Vehicle",
+          "calculationDescription": "Percentage of households without a vehicle.",
+          "description": "Lack of vehicle access can create barriers to preparedness, evacuation, access to essential services, and recovery during hazards."
         }
       ]
     }

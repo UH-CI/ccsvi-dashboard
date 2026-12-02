@@ -35,13 +35,13 @@ def process_census_dataset(key: str, alias: str, file_path: str, file_blocks: di
     return processed_df
 
 
-# Runs every dataset listed in config_path through process_census_dataset, keyed by alias
+# Runs every dataset listed in config_path that has its own raw file through process_census_dataset, keyed by alias
 def load_and_process_all_datasets(config_path: str, file_blocks: dict, raw_dir: str) -> dict:
     dataset_configs = load_dataset_config(config_path)
 
     processed_datasets = {}
 
-    for config in dataset_configs:
+    for config in [config for config in dataset_configs if "combines" not in config]:
         processed_datasets[config["alias"]] = process_census_dataset(
             key=config["key"],
             alias=config["alias"],
@@ -106,8 +106,25 @@ def census_metadata(file_name: str, official_table_title: str) -> dict:
     }
 
 
-# One record per output file, with its source details read from the raw file's name
+# A dataset's source details: its raw file's, or for a combined dataset its sources' joined with "; " and no single link
+def source_metadata(config: dict, entry_of: dict) -> dict:
+    if "combines" not in config:
+        return census_metadata(os.path.basename(config["original_file_path"]), config["official_table_title"])
+    sources = [source_metadata(entry_of[name], entry_of) for name in config["combines"]]
+    periods = sorted({source["period"] for source in sources})
+    if len(periods) > 1:
+        raise ValueError(f"{config['alias']}: its sources cover different years {periods}")
+    return {
+        "author": "U.S. Census Bureau",
+        "title": "; ".join(source["title"] for source in sources),
+        "citation": "; ".join(source["citation"] for source in sources),
+        "period": periods[0],
+    }
+
+
+# One record per output file, with its source details
 def dataset_outputs(dataset_configs: list) -> list:
+    entry_of = {output["name"]: config for config, output in dataset_entries(dataset_configs)}
     return [
         {
             "name": output["name"],
@@ -116,7 +133,7 @@ def dataset_outputs(dataset_configs: list) -> list:
             "hawaiian_homelands": output["hawaiian_homelands"],
             "percent_denominator": output["percent_denominator"],
             "skip_metric_column": output.get("skip_metric_column"),
-            "metadata": census_metadata(os.path.basename(config["original_file_path"]), config["official_table_title"]),
+            "metadata": source_metadata(config, entry_of),
             "counts_only": output.get("counts_only", False),
             "population_column": output.get("population_column"),
             "values_are_percentages": output.get("values_are_percentages", False),
@@ -147,7 +164,7 @@ def run_full_cleaning(
     if missing := sorted(set(recipes.CODED_RECIPES) - set(aliases)):
         raise ValueError(f"CODED_RECIPES names {missing}, which are not config aliases")
     for config in dataset_configs:
-        if config["key"] not in file_blocks:
+        if "combines" not in config and config["key"] not in file_blocks:
             raise ValueError(
                 f"{config['alias']}: key {config['key']!r} is not a section in the JPL notes spreadsheet. "
                 f"Sections found: {sorted(file_blocks)}"
@@ -157,7 +174,13 @@ def run_full_cleaning(
 
     cleaned = {}
     for config in dataset_configs:
-        cleaned.update(recipes.cleaned_tables(config, datasets[config["alias"]]))
+        if "combines" not in config:
+            cleaned.update(recipes.cleaned_tables(config, datasets[config["alias"]]))
+    # Combined datasets go last, since they're built from other datasets' cleaned tables
+    for config in dataset_configs:
+        if "combines" in config:
+            joined = recipes.join_tables({name: cleaned[name] for name in config["combines"]})
+            cleaned.update(recipes.cleaned_tables(config, joined))
 
     expected = [output["name"] for output in dataset_outputs(dataset_configs)]
     if sorted(cleaned) != sorted(expected):

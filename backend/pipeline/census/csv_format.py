@@ -9,9 +9,10 @@ MOE_PREFIX = "Margin of Error!!"
 # Endings of the columns worked out from each estimate column, in the order they're written
 PERCENT = " (%)"
 MOE_PP = " (MOE pp)"
+PERCENT_CV = " (% CV)"
 CV = " (CV)"
 MOE_DERIVED = " (MOE derived)"
-DERIVED_ENDINGS = (PERCENT, MOE_PP, CV, MOE_DERIVED)
+DERIVED_ENDINGS = (PERCENT, MOE_PP, PERCENT_CV, CV, MOE_DERIVED)
 
 # Ending of a column the pipeline adds up itself instead of reading from the Census file
 CALC = " (calc.)"

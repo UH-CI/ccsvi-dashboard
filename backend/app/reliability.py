@@ -1,7 +1,7 @@
 """Reliability rating for a Census estimate, shown in the map popup and the TableViewer."""
 
 
-# Rates value by its CV.
+# Rates a value by its CV, given with its margin: the count's, or the percentage's for a percentage. A zero count is "No data".
 # Metrics without a margin of error are complete counts with no sampling error.
 def reliability(absolute: float | None, moe: float | None, cv: float | None, has_moe: bool) -> dict[str, str]:
     if not has_moe:

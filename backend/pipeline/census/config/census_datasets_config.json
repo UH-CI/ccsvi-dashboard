@@ -3,7 +3,7 @@
     {
       "key": "age_of_structure",
       "alias": "age_of_structure",
-      "original_file_path": "All Exposures/Table1/Data Describing Unsafe Conditions/Higher risk housing and infrastructure/Age of Structure/Age of Structure/ACSDT5Y2022.B25034-Data.csv",
+      "original_file_path": "All Exposures/census/JPL/age_of_structure/ACSDT5Y2024.B25034-Data.csv",
       "official_table_title": "Year Structure Built",
       "label": "Housing units by year structure was built",
       "universe": "Housing units",
@@ -35,7 +35,7 @@
     {
       "key": "health_insurance_coverage_by_age",
       "alias": "health_insurance",
-      "original_file_path": "All Exposures/Table1/Data Describing Unsafe Conditions/Lack of social security and insurance/Health insurance coverage by age/Health insurance coverage by age/ACSDT5Y2022.B27010-Data.csv",
+      "original_file_path": "All Exposures/census/JPL/health_insurance/ACSDT5Y2024.B27010-Data.csv",
       "official_table_title": "Types of Health Insurance Coverage by Age",
       "label": "Health insurance coverage status by age",
       "universe": "Civilian noninstitutionalized population",
@@ -56,7 +56,7 @@
     {
       "key": "households_with_a_computer",
       "alias": "households_w_computer",
-      "original_file_path": "All Exposures/Table1/Data Describing Unsafe Conditions/Language and communication barriers/households_w_computer/ACSDT5Y2022.B28010-Data.csv",
+      "original_file_path": "All Exposures/census/JPL/households_w_computer/ACSDT5Y2024.B28010-Data.csv",
       "official_table_title": "Computers in Household",
       "label": "Households with computer and internet access",
       "universe": "Occupied housing units",
@@ -66,7 +66,7 @@
     {
       "key": "internet_subscription_in_household",
       "alias": "internet_subscription",
-      "original_file_path": "All Exposures/Table1/Data Describing Unsafe Conditions/Language and communication barriers/internet_subscription/ACSDT5Y2022.B28011-Data.csv",
+      "original_file_path": "All Exposures/census/JPL/internet_subscription/ACSDT5Y2024.B28011-Data.csv",
       "official_table_title": "Internet Subscriptions in Household",
       "label": "Types of internet subscriptions in household",
       "universe": "Occupied housing units",
@@ -76,7 +76,7 @@
     {
       "key": "limited_english_speaking_households",
       "alias": "limited_english_speaking",
-      "original_file_path": "All Exposures/Table1/Data Describing Unsafe Conditions/Language and communication barriers/limited_english_speaking/ACSDT5Y2022.C16002-Data.csv",
+      "original_file_path": "All Exposures/census/JPL/limited_english_speaking/ACSDT5Y2024.C16002-Data.csv",
       "official_table_title": "Household Language by Household Limited English Speaking Status",
       "label": "Households with limited English speaking ability",
       "universe": "Households",
@@ -98,7 +98,7 @@
     {
       "key": "living_arragements_including_living_alone_by_sex_and_relationship",
       "alias": "living_arrangements",
-      "original_file_path": "All Exposures/Table1/Data Describing Unsafe Conditions/Historical an other disparities_race or origin_and_gender/Living arragements, including living alone, by sex and relationship/ACSDT5Y2022.B09019-Data.csv",
+      "original_file_path": "All Exposures/census/JPL/living_arrangements/ACSDT5Y2022.B09019-Data.csv",
       "official_table_title": "Household Type (Including Living Alone) by Relationship",
       "label": "Living arrangements including living alone by sex and relationship",
       "universe": "Households",
@@ -118,7 +118,7 @@
     {
       "key": "income_share_of_fpl",
       "alias": "income_share_of_fpl",
-      "original_file_path": "All Exposures/Other/Ratio of Income to Poverty Level in the Past 12 Months (2022)/ACSDT5Y2022.C17002_2025-03-17T172135/ACSDT5Y2022.C17002-Data.csv",
+      "original_file_path": "All Exposures/census/JPL/income_share_of_fpl/ACSDT5Y2024.C17002-Data.csv",
       "official_table_title": "Ratio of Income to Poverty Level in the Past 12 Months",
       "label": "Ratio of income to poverty level",
       "universe": "Population for whom poverty status has been determined",
@@ -157,7 +157,7 @@
     {
       "key": "persons_under_5_65_years_table",
       "alias": "person_under_5_65",
-      "original_file_path": "All Exposures/Table2/Data Describing Unsafe Conditions/Special Group at Risk/person_under_5_65/ACSDT5Y2022.B01001-Data.csv",
+      "original_file_path": "All Exposures/census/JPL/person_under_5_65/ACSDT5Y2024.B01001-Data.csv",
       "official_table_title": "Sex by Age",
       "outputs": [
         {
@@ -206,7 +206,7 @@
     {
       "key": "race_origin",
       "alias": "race_origin",
-      "original_file_path": "All Exposures/Table1/Data Describing Unsafe Conditions/Historical an other disparities_race or origin_and_gender/race_origin/ACSDT5Y2022.B02001-Data.csv",
+      "original_file_path": "All Exposures/census/JPL/race_origin/ACSDT5Y2024.B02001-Data.csv",
       "official_table_title": "Race",
       "label": "Race and Hispanic or Latino origin",
       "universe": "Total population",
@@ -216,7 +216,7 @@
     {
       "key": "tenure",
       "alias": "tenure",
-      "original_file_path": "All Exposures/Table1/Data Describing Unsafe Conditions/Higher risk housing and infrastructure/Tenure/ACSDT5Y2022.B25003-Data.csv",
+      "original_file_path": "All Exposures/census/JPL/tenure/ACSDT5Y2024.B25003-Data.csv",
       "official_table_title": "Tenure",
       "label": "Tenure (owner vs. renter occupied housing)",
       "universe": "Occupied housing units",
@@ -226,7 +226,7 @@
     {
       "key": "tenure_by_occupants_per_room",
       "alias": "tenure_by_occupants_per_room",
-      "original_file_path": "All Exposures/Other/Tenure by Occupants per Room (2024)/ACSDT5Y2024.B25014_2026-09-15T214051/ACSDT5Y2024.B25014-Data.csv",
+      "original_file_path": "All Exposures/census/JPL/tenure_by_occupants_per_room/ACSDT5Y2024.B25014-Data.csv",
       "official_table_title": "Tenure by Occupants per Room",
       "label": "Tenure by occupants per room (overcrowding)",
       "universe": "Occupied housing units",
@@ -249,7 +249,7 @@
     {
       "key": "family_type_by_presence_and_age_of_own_children",
       "alias": "family_type_by_children",
-      "original_file_path": "All Exposures/Other/Family Type by Presence and Age of Own Children Under 18 Years (2024)/ACSDT5Y2024.B11003_2026-09-16T173856/ACSDT5Y2024.B11003-Data.csv",
+      "original_file_path": "All Exposures/census/JPL/family_type_by_children/ACSDT5Y2024.B11003-Data.csv",
       "official_table_title": "Family Type by Presence and Age of Own Children Under 18 Years",
       "label": "Family type by presence and age of own children (single-parent households)",
       "universe": "Families",
@@ -266,9 +266,142 @@
       ]
     },
     {
-      "key": "2022_census_hawaiian_homelands",
-      "alias": "2022_census_hawaiian_homelands",
-      "original_file_path": "All Exposures/Table1/Data Describing Unsafe Conditions/Historical an other disparities_race or origin_and_gender/2022 Census Hawaiian Homelands /ACSST5Y2022.S0601-Data.csv",
+      "key": "tenure_by_vehicles_available",
+      "alias": "tenure_by_vehicles",
+      "original_file_path": "All Exposures/census/JPL/tenure_by_vehicles/ACSDT5Y2024.B25044-Data.csv",
+      "official_table_title": "Tenure by Vehicles Available",
+      "label": "Tenure by vehicles available (households without a vehicle)",
+      "universe": "Occupied housing units",
+      "hawaiian_homelands": false,
+      "percent_denominator": "Estimate!!Total:",
+      "totals": [
+        {
+          "name": "Households Without a Vehicle",
+          "columns": [
+            "Estimate!!Total:!!Owner occupied:!!No vehicle available",
+            "Estimate!!Total:!!Renter occupied:!!No vehicle available"
+          ]
+        }
+      ]
+    },
+    {
+      "key": "employment_status",
+      "alias": "employment_status",
+      "original_file_path": "All Exposures/census/JPL/employment_status/ACSDT5Y2024.B23025-Data.csv",
+      "official_table_title": "Employment Status for the Population 16 Years and Over",
+      "outputs": [
+        {
+          "name": "unemployed",
+          "label": "Unemployment (civilian labor force)",
+          "universe": "Civilian labor force",
+          "hawaiian_homelands": false,
+          "percent_denominator": "Estimate!!Total:!!In labor force:!!Civilian labor force:"
+        },
+        {
+          "name": "not_in_labor_force",
+          "label": "Not in labor force (civilians 16 and over)",
+          "universe": "Civilian population 16 years and over",
+          "hawaiian_homelands": false,
+          "percent_denominator": "Civilians 16 and Over (calc.)"
+        }
+      ]
+    },
+    {
+      "key": "gross_rent_as_a_percentage_of_household_income",
+      "alias": "renter_cost_burden",
+      "original_file_path": "All Exposures/census/JPL/renter_cost_burden/ACSDT5Y2024.B25070-Data.csv",
+      "official_table_title": "Gross Rent as a Percentage of Household Income in the Past 12 Months",
+      "label": "Gross rent as a percentage of household income (severe renter cost burden)",
+      "universe": "Renter-occupied housing units",
+      "hawaiian_homelands": false,
+      "percent_denominator": "Renter Households With Computed Burden (calc.)",
+      "totals": [
+        {
+          "name": "Renter Households With Computed Burden",
+          "columns": [
+            "Estimate!!Total:!!Less than 10.0 percent",
+            "Estimate!!Total:!!10.0 to 14.9 percent",
+            "Estimate!!Total:!!15.0 to 19.9 percent",
+            "Estimate!!Total:!!20.0 to 24.9 percent",
+            "Estimate!!Total:!!25.0 to 29.9 percent",
+            "Estimate!!Total:!!30.0 to 34.9 percent",
+            "Estimate!!Total:!!35.0 to 39.9 percent",
+            "Estimate!!Total:!!40.0 to 49.9 percent",
+            "Estimate!!Total:!!50.0 percent or more"
+          ]
+        },
+        {
+          "name": "Renters Paying 50 Percent or More",
+          "columns": [
+            "Estimate!!Total:!!50.0 percent or more"
+          ]
+        }
+      ]
+    },
+    {
+      "key": "mortgage_status_by_owner_costs_as_a_percentage_of_household_income",
+      "alias": "owner_cost_burden",
+      "original_file_path": "All Exposures/census/JPL/owner_cost_burden/ACSDT5Y2024.B25091-Data.csv",
+      "official_table_title": "Mortgage Status by Selected Monthly Owner Costs as a Percentage of Household Income in the Past 12 Months",
+      "label": "Owner costs as a percentage of household income (severe owner cost burden)",
+      "universe": "Owner-occupied housing units",
+      "hawaiian_homelands": false,
+      "percent_denominator": "Owner Households With Computed Burden (calc.)",
+      "totals": [
+        {
+          "name": "Owner Households With Computed Burden",
+          "columns": [
+            "Estimate!!Total:!!Housing units with a mortgage:!!Less than 10.0 percent",
+            "Estimate!!Total:!!Housing units with a mortgage:!!10.0 to 14.9 percent",
+            "Estimate!!Total:!!Housing units with a mortgage:!!15.0 to 19.9 percent",
+            "Estimate!!Total:!!Housing units with a mortgage:!!20.0 to 24.9 percent",
+            "Estimate!!Total:!!Housing units with a mortgage:!!25.0 to 29.9 percent",
+            "Estimate!!Total:!!Housing units with a mortgage:!!30.0 to 34.9 percent",
+            "Estimate!!Total:!!Housing units with a mortgage:!!35.0 to 39.9 percent",
+            "Estimate!!Total:!!Housing units with a mortgage:!!40.0 to 49.9 percent",
+            "Estimate!!Total:!!Housing units with a mortgage:!!50.0 percent or more",
+            "Estimate!!Total:!!Housing units without a mortgage:!!Less than 10.0 percent",
+            "Estimate!!Total:!!Housing units without a mortgage:!!10.0 to 14.9 percent",
+            "Estimate!!Total:!!Housing units without a mortgage:!!15.0 to 19.9 percent",
+            "Estimate!!Total:!!Housing units without a mortgage:!!20.0 to 24.9 percent",
+            "Estimate!!Total:!!Housing units without a mortgage:!!25.0 to 29.9 percent",
+            "Estimate!!Total:!!Housing units without a mortgage:!!30.0 to 34.9 percent",
+            "Estimate!!Total:!!Housing units without a mortgage:!!35.0 to 39.9 percent",
+            "Estimate!!Total:!!Housing units without a mortgage:!!40.0 to 49.9 percent",
+            "Estimate!!Total:!!Housing units without a mortgage:!!50.0 percent or more"
+          ]
+        },
+        {
+          "name": "Owners Paying 50 Percent or More",
+          "columns": [
+            "Estimate!!Total:!!Housing units with a mortgage:!!50.0 percent or more",
+            "Estimate!!Total:!!Housing units without a mortgage:!!50.0 percent or more"
+          ]
+        }
+      ]
+    },
+    {
+      "alias": "household_cost_burden",
+      "combines": ["renter_cost_burden", "owner_cost_burden"],
+      "label": "Housing costs as a percentage of household income, renters and owners (severe cost burden)",
+      "universe": "Occupied housing units",
+      "hawaiian_homelands": false,
+      "percent_denominator": "Households With Computed Burden (calc.)",
+      "totals": [
+        {
+          "name": "Households With Computed Burden",
+          "columns": ["Renter Households With Computed Burden", "Owner Households With Computed Burden"]
+        },
+        {
+          "name": "Households Paying 50 Percent or More",
+          "columns": ["Renters Paying 50 Percent or More", "Owners Paying 50 Percent or More"]
+        }
+      ]
+    },
+    {
+      "key": "census_hawaiian_homelands",
+      "alias": "census_hawaiian_homelands",
+      "original_file_path": "All Exposures/census/JPL/census_hawaiian_homelands/ACSST5Y2024.S0601-Data.csv",
       "official_table_title": "Selected Characteristics of the Total and Native Populations in the United States",
       "label": "Selected characteristics of the total and Native Hawaiian population in Hawaiian Homelands",
       "universe": "Total population",
@@ -277,7 +410,7 @@
       "population_column": "Estimate!!Total!!Total population",
       "values_are_percentages": true,
       "no_percentage_columns": [
-        "Estimate!!Total!!INDIVIDUALS' INCOME IN THE PAST 12 MONTHS (IN 2022 INFLATION-ADJUSTED DOLLARS)!!Population 15 years and over!!Median income (dollars)"
+        "Estimate!!Total!!INDIVIDUALS' INCOME IN THE PAST 12 MONTHS (IN 2024 INFLATION-ADJUSTED DOLLARS)!!Population 15 years and over!!Median income (dollars)"
       ]
     }
   ]
