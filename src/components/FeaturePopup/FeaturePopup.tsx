@@ -177,6 +177,7 @@ export function LayerPopup({
       metadata={[String(title || layerName)]}
       properties={properties}
       fields={popup?.fields ?? []}
+      displayValues={displayValues}
     />
   );
 }
