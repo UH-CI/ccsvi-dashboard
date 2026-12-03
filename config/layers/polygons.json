@@ -27,8 +27,7 @@
           "rowFilter": "fld_zone = 'VE'",
           "popup": {
             "fields": [
-              {"key": "fld_zone", "label": "Flood Zone"},
-              {"key": "static_bfe", "label": "Base Flood Elevation"}
+              {"key": "fld_zone", "label": "Flood Zone"}
             ]
           }
         },
@@ -46,8 +45,7 @@
           "rowFilter": "fld_zone = 'AE'",
           "popup": {
             "fields": [
-              {"key": "fld_zone", "label": "Flood Zone"},
-              {"key": "static_bfe", "label": "Base Flood Elevation"}
+              {"key": "fld_zone", "label": "Flood Zone"}
             ]
           }
         },
@@ -64,7 +62,7 @@
           "keep": ["fld_zone", "sfha_tf", "static_bfe", "depth"],
           "rowFilter": "fld_zone = 'AO'",
           "popup": {
-            "fields": [{"key": "fld_zone", "label": "Flood Zone"}, {"key": "depth", "label": "Depth"}]
+            "fields": [{"key": "fld_zone", "label": "Flood Zone"}]
           }
         },
         {
@@ -81,8 +79,7 @@
           "rowFilter": "fld_zone = 'AH'",
           "popup": {
             "fields": [
-              {"key": "fld_zone", "label": "Flood Zone"},
-              {"key": "static_bfe", "label": "Base Flood Elevation"}
+              {"key": "fld_zone", "label": "Flood Zone"}
             ]
           }
         },
