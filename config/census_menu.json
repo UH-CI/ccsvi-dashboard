@@ -11,7 +11,7 @@
           "metric": "Total Housing Built Before 1990 (calc.)",
           "label": "Houses Built Before 1990",
           "calculationDescription": "Percentage of occupied housing units built before 1990.",
-          "description": "Older housing can increase displacement risk and recovery cost."
+          "description": "Older housing can increase displacement risk."
         },
         {
           "key": "housing_before_1970",
@@ -19,7 +19,7 @@
           "metric": "Total Housing Built Before 1970 (calc.)",
           "label": "Houses Built Before 1970",
           "calculationDescription": "Percentage of occupied housing units built before 1970.",
-          "description": "Older housing can increase displacement risk and recovery cost."
+          "description": "Older housing can increase displacement risk."
         },
         {
           "key": "group_quarters",
@@ -63,7 +63,7 @@
           "metric": "Renter occupied",
           "label": "Renter Occupied Units",
           "calculationDescription": "Percentage of occupied housing units that are renter-occupied.",
-          "description": "Renters may have less control over mitigation measures and face greater displacement risk after events."
+          "description": "Renters may have less control over mitigation measures and face greater displacement risk after events. They may also have greater flexibility to relocate outside the disaster-affected area"
         },
         {
           "key": "overcrowded_housing",
@@ -287,7 +287,7 @@
     {
       "id": "underserved_populations",
       "label": "Social Context and Access",
-      "description": "Social and linguistic factors that can limit access to climate information, services, and recovery resources.",
+      "description": "Social and linguistic factors that can limit access to services and recovery resources, as well as access to information when translation services are not provided.",
       "indicators": [
         {
           "key": "native_hawaiian_pacific_islander",
