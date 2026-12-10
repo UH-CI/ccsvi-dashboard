@@ -22,7 +22,7 @@ import settings
 from ingest.writer import Dataset, Metric, Value, save_dataset
 from pipeline.census import clean, proportions
 from pipeline.census.census_transform import metric_columns
-from pipeline.census.csv_format import CV, MISSING_VALUES, MOE_DERIVED, MOE_PP, PERCENT, moe_column_name
+from pipeline.census.csv_format import CV, MISSING_VALUES, MOE_DERIVED, MOE_PP, PERCENT, PERCENT_CV, moe_column_name
 from registry import census_indicators, load_dataset_config
 
 REPO_ROOT = os.path.join(os.path.dirname(__file__), "..", "..")
@@ -107,6 +107,7 @@ def read_dataset_rows(
                 margin_of_error=numeric_or_none(row, moe_column_name(col)),
                 percentage=numeric_or_none(row, col + PERCENT),
                 moe_percentage_points=numeric_or_none(row, col + MOE_PP),
+                cv_percentage=numeric_or_none(row, col + PERCENT_CV),
                 cv=numeric_or_none(row, col + CV),
                 moe_derived=(
                     None

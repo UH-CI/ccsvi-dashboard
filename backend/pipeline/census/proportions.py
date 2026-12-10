@@ -14,6 +14,7 @@ from .csv_format import (
     MOE_PP,
     MOE_PREFIX,
     PERCENT,
+    PERCENT_CV,
     moe_column_name,
 )
 
@@ -35,9 +36,9 @@ def _coefficient_of_variation(estimate: pd.Series, moe: pd.Series) -> pd.Series:
     return (moe / 1.645) / estimate.replace(0, float("nan")) * 100
 
 
-# Adds Census_Population and, per numeric metric column, "(%)" / "(MOE pp)" / "(CV)" /
+# Adds Census_Population and, per numeric metric column, "(%)" / "(MOE pp)" / "(% CV)" / "(CV)" /
 # "(MOE derived)". denominator_column, if given, replaces population as the divisor.
-# counts_only skips "(%)" and "(MOE pp)" so the app shows the raw counts instead.
+# counts_only skips "(%)", "(MOE pp)" and "(% CV)" so the app shows the raw counts instead.
 # population_column, if given, is read as Census_Population in place of the 2020 block-group population.
 # values_are_percentages keeps each value and margin as they are, rounded, instead of dividing them.
 # no_percentage_columns names columns that are never turned into percentages (medians, averages, rates).
@@ -73,7 +74,7 @@ def add_percentages_to_csv(
         df.insert(2, "Census_Population", block_populations)
         print(f"  - Added Census_Population column to {filename}")
 
-    # Drop any previously computed (%) / (MOE pp) / (CV) / (MOE derived) columns before
+    # Drop any previously computed (%) / (MOE pp) / (% CV) / (CV) / (MOE derived) columns before
     # recomputing, to avoid duplicates
     existing_derived_cols = [col for col in df.columns if col.endswith(DERIVED_ENDINGS)]
     df = df.drop(columns=existing_derived_cols)
@@ -103,6 +104,7 @@ def add_percentages_to_csv(
 
     pct_cols = {}
     moe_pp_cols = {}
+    percent_cv_cols = {}
     cv_cols = {}
     moe_derived_cols = {}
 
@@ -112,10 +114,8 @@ def add_percentages_to_csv(
 
         values = df[col]
 
-        if values_are_percentages:
-            pct_cols[col] = values.round(1)
-        else:
-            pct_cols[col] = ((values / denominator) * 100).round(1)
+        percentage = values if values_are_percentages else (values / denominator) * 100
+        pct_cols[col] = percentage.round(1)
 
         moe_col = moe_column_name(col)
         if moe_col not in df.columns:
@@ -124,7 +124,7 @@ def add_percentages_to_csv(
 
         if values_are_percentages:
             # margin already a percentage
-            moe_pp_cols[col] = moe_values.round(1)
+            moe_pp = moe_values
         else:
             # Census's approximation formula for a proportion
             # (100/D) * sqrt(MOE_N^2 -+ p^2*MOE_D^2), p = N/D.
@@ -132,13 +132,16 @@ def add_percentages_to_csv(
             p = values / denominator
             radicand = moe_values**2 - (p**2) * (denominator_moe**2)
             radicand = radicand.where(radicand >= 0, moe_values**2 + (p**2) * (denominator_moe**2))
-            moe_pp_cols[col] = ((100 / denominator) * radicand.pow(0.5)).round(1)
+            moe_pp = (100 / denominator) * radicand.pow(0.5)
+        moe_pp_cols[col] = moe_pp.round(1)
+        # The percentage's own CV, from the unrounded percentage and margin
+        percent_cv_cols[col] = _coefficient_of_variation(percentage, moe_pp).round(1)
 
         # metrics we calculate
         moe_derived_cols[col] = col.endswith(CALC)
 
     if counts_only:
-        pct_cols, moe_pp_cols = {}, {}
+        pct_cols, moe_pp_cols, percent_cv_cols = {}, {}, {}
 
     # CV needs only a column's own estimate and MOE, so every column with an MOE gets one
     for col in df.columns:
@@ -149,7 +152,7 @@ def add_percentages_to_csv(
         cv_cols[col] = _coefficient_of_variation(df[col], moe_values).round(1)
 
     # Insert each derived column immediately after its absolute value column, in a
-    # fixed order: (%), (MOE pp), (CV), (MOE derived)
+    # fixed order: (%), (MOE pp), (% CV), (CV), (MOE derived)
     new_order = []
     for col in df.columns:
         new_order.append(col)
@@ -161,6 +164,10 @@ def add_percentages_to_csv(
             moe_pp_col = col + MOE_PP
             df[moe_pp_col] = moe_pp_cols[col]
             new_order.append(moe_pp_col)
+        if col in percent_cv_cols:
+            percent_cv_col = col + PERCENT_CV
+            df[percent_cv_col] = percent_cv_cols[col]
+            new_order.append(percent_cv_col)
         if col in cv_cols:
             cv_col = col + CV
             df[cv_col] = cv_cols[col]

@@ -116,7 +116,14 @@ async def get_dataset_table(dataset_id: str, conn: ConnDep) -> Any:
         if r["has_percentage"]:
             parts.append((f"{name} (%)", "number", lambda v: v["percentage"]))
         if r["has_moe_pp"]:
-            parts.append((f"Margin of Error!!{name} (pp)", "number", lambda v: v["moe_percentage_points"]))
+            parts += [
+                (f"Margin of Error!!{name} (pp)", "number", lambda v: v["moe_percentage_points"]),
+                (
+                    f"Reliability!!{name} (%)",
+                    "text",
+                    lambda v: reliability(v["absolute"], v["moe_percentage_points"], v["cv_percentage"], True)["label"],
+                ),
+            ]
         readers[r["id"]] = [(len(columns) + i, read) for i, (_, _, read) in enumerate(parts)]
         columns += [(heading, kind) for heading, kind, _ in parts]
 
@@ -128,6 +135,7 @@ async def get_dataset_table(dataset_id: str, conn: ConnDep) -> Any:
                mv.margin_of_error::float,
                mv.percentage::float,
                mv.moe_percentage_points::float,
+               mv.cv_percentage::float,
                mv.cv::float
         FROM geographies g
         JOIN metric_values mv ON mv.geoid = g.geoid

@@ -51,6 +51,7 @@ class Value:
     margin_of_error: float | None = None
     percentage: float | None = None
     moe_percentage_points: float | None = None
+    cv_percentage: float | None = None
     cv: float | None = None
     moe_derived: bool | None = None
 
@@ -91,6 +92,7 @@ async def save_dataset(conn: asyncpg.Connection, dataset: Dataset, metrics: list
             v.margin_of_error,
             v.percentage,
             v.moe_percentage_points,
+            v.cv_percentage,
             v.cv,
             v.moe_derived,
         )
@@ -102,9 +104,9 @@ async def save_dataset(conn: asyncpg.Connection, dataset: Dataset, metrics: list
             """
             INSERT INTO metric_values (
                 geoid, metric_id, absolute, margin_of_error, percentage,
-                moe_percentage_points, cv, moe_derived
+                moe_percentage_points, cv_percentage, cv, moe_derived
             )
-            VALUES ($1, $2, $3, $4, $5, $6, $7, $8)
+            VALUES ($1, $2, $3, $4, $5, $6, $7, $8, $9)
             """,
             rows[i : i + VALUE_CHUNK_SIZE],
         )
