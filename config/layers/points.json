@@ -275,21 +275,22 @@
     {
       "id": "sewage",
       "name": "Sewage Disposal Systems",
-      "menu": "locationsOfEnhancedExposure",
       "description":
         "Areas reliant on on site wastewater treatment, which may be vulnerable to flooding and other hazards.",
-      "visible": false,
       "icon": "FaToilet",
       "color": "#964B00",
-      "filePath": "Onsite_Sewage_Disposal_System_v2.geojson",
+      "file": "Onsite_Sewage_Disposal_System_v2",
       "clusterStrategy": "supercluster",
+      "source": {"zips": ["point_data/Onsite Sewer/HI_Statewide_onsite_sewage_disposal.zip"], "inner": "onsite_sewage_disposal.shp"},
       "idFields": ["layer", "objectid"],
-      "popupConfig": {
-        "titleField": "island",
+      "popup": {
+        "title": "island",
         "fields": [
-          { "key": "osds_qty", "label": "OSDS Quantity" },
-          { "key": "ttl_osds", "label": "Total OSDS" },
-          { "key": "rsk_score", "label": "Risk Score" }
+          { "key": "objectid", "label": "Object ID" },
+          { "key": "type", "label": "Type" },
+          { "key": "effluent", "label": "Effluent" },
+          { "key": "n_flux", "label": "Nitrogen Flux" },
+          { "key": "p_flux", "label": "Phosphorus Flux" }
         ]
       }
     }

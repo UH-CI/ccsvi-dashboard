@@ -47,7 +47,7 @@ FIELDS = {
     },
     # Point layers have no sub-layers; the popup's title column also names each point
     "points": {
-        "layer": (LAYER_FIELDS[0], LAYER_FIELDS[1] - {"subLayers"}),
+        "layer": (LAYER_FIELDS[0], LAYER_FIELDS[1] - {"subLayers"} | {"clusterStrategy"}),
         "sub": SUB_LAYER_FIELDS,
         "file": ({"file", "source", "idFields", "popup"}, {"keep", "rowFilter"}),
     },
@@ -147,6 +147,10 @@ def field_problems(kind, entry, required, optional):
                     for value, label in replacements.items()
                 ):
                     problems.append(f"displayValues for {column} must map string values to string labels")
+    if kind == "points" and "clusterStrategy" in entry:
+        strategy = entry["clusterStrategy"]
+        if not isinstance(strategy, str) or strategy not in {"markercluster", "supercluster"}:
+            problems.append("clusterStrategy must be 'markercluster' or 'supercluster'")
     source = entry.get("source")
     from_zips = (
         source is not None and source.keys() == {"zips", "inner"} and source["zips"]
