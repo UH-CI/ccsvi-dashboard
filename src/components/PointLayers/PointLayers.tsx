@@ -6,6 +6,7 @@ import * as FaIcons from "react-icons/fa";
 import L from "leaflet";
 import "leaflet.markercluster";
 import { Feature, Point } from "geojson";
+import Supercluster from "supercluster";
 import styles from "./PointLayers.module.scss";
 import type { PointLayerConfig } from "../../types";
 import { usePointFilter } from "../../api/queries/filter";
@@ -21,6 +22,133 @@ function pointId(properties: Feature["properties"], idFields: string[]): string 
   if (values.some((value) => value == null)) return undefined;
   return values.join("|");
 }
+
+interface SuperclusterPointMarkersProps {
+  config: PointLayerConfig;
+  features: Feature<Point>[];
+  matchingIds: Set<string> | null;
+  customIcon: L.DivIcon;
+  createClusterIcon: (count: number) => L.DivIcon;
+}
+
+const SuperclusterPointMarkers: React.FC<SuperclusterPointMarkersProps> = ({
+  config,
+  features,
+  matchingIds,
+  customIcon,
+  createClusterIcon,
+}) => {
+  const map = useMap() as L.Map;
+  const clusterIndex = useMemo(
+    () => {
+      const validFeatures = features.filter(
+        (
+          feature,
+        ): feature is Feature<Point, NonNullable<Feature<Point>["properties"]>> => {
+          if (
+            feature.geometry?.type !== "Point" ||
+            !feature.properties ||
+            feature.geometry.coordinates.length < 2
+          ) {
+            return false;
+          }
+
+          const [longitude, latitude] = feature.geometry.coordinates;
+          if (
+            !Number.isFinite(longitude) ||
+            !Number.isFinite(latitude) ||
+            longitude < -180 ||
+            longitude > 180 ||
+            latitude < -90 ||
+            latitude > 90
+          ) {
+            return false;
+          }
+
+          const featureId = pointId(feature.properties, config.idFields);
+          return !matchingIds || (featureId !== undefined && matchingIds.has(featureId));
+        },
+      );
+
+      return new Supercluster<NonNullable<Feature<Point>["properties"]>>({
+        radius: 50,
+        maxZoom: 18,
+      }).load(validFeatures);
+    },
+    [config.idFields, features, matchingIds],
+  );
+  const [visibleFeatures, setVisibleFeatures] =
+    useState<ReturnType<typeof clusterIndex.getClusters>>([]);
+
+  useEffect(() => {
+    const updateVisibleFeatures = () => {
+      const bounds = map.getBounds();
+      const clusters = clusterIndex.getClusters(
+        [
+          bounds.getWest(),
+          bounds.getSouth(),
+          bounds.getEast(),
+          bounds.getNorth(),
+        ],
+        Math.floor(map.getZoom()),
+      );
+      setVisibleFeatures(clusters);
+    };
+
+    updateVisibleFeatures();
+    map.on("moveend", updateVisibleFeatures);
+    map.on("zoomend", updateVisibleFeatures);
+    return () => {
+      map.off("moveend", updateVisibleFeatures);
+      map.off("zoomend", updateVisibleFeatures);
+    };
+  }, [clusterIndex, map]);
+
+  return (
+    <>
+      {visibleFeatures.map((feature, index) => {
+        const [longitude, latitude] = feature.geometry.coordinates;
+        const isCluster = feature.properties?.cluster === true;
+
+        if (isCluster) {
+          const clusterId = feature.properties?.cluster_id;
+          const childCount = feature.properties?.point_count;
+          if (typeof clusterId !== "number" || typeof childCount !== "number") return null;
+
+          return (
+            <Marker
+              key={`cluster-${clusterId}`}
+              position={[latitude, longitude]}
+              icon={createClusterIcon(childCount)}
+              eventHandlers={{
+                click: () => {
+                  const expansionZoom = clusterIndex.getClusterExpansionZoom(clusterId);
+                  map.setView([latitude, longitude], expansionZoom);
+                },
+              }}
+            />
+          );
+        }
+
+        return (
+          <Marker
+            key={`${config.id}-${pointId(feature.properties, config.idFields) ?? index}`}
+            position={[latitude, longitude]}
+            icon={customIcon}
+          >
+            <Popup>
+              <LayerPopup
+                properties={feature.properties ?? {}}
+                popup={config.popup}
+                layerName={config.name}
+              />
+            </Popup>
+          </Marker>
+        );
+      })}
+    </>
+  );
+};
 
 // Which of this layer's points passed the last Filter press.
 // Returns nothing when this layer isn't being filtered, meaning show all its points.
@@ -116,7 +244,7 @@ export const GenericPointMarkers: React.FC<GenericPointMarkersProps> = ({ config
   //         className: "",
   //         iconSize: [40, 40],
   //     });
-  const createClusterIcon = (cluster: L.MarkerCluster) =>
+  const createClusterIcon = (childCount: number) =>
     L.divIcon({
       html: renderToString(
         <div
@@ -129,18 +257,29 @@ export const GenericPointMarkers: React.FC<GenericPointMarkersProps> = ({ config
           </div>
 
           {/* Count text ON TOP */}
-          <span className={styles["cluster-count"]}>{cluster.getChildCount()}</span>
+          <span className={styles["cluster-count"]}>{childCount}</span>
         </div>,
       ),
       className: styles["generic-point-marker"],
       iconSize: [32, 32],
       iconAnchor: [16, 16],
     });
+    if (config.clusterStrategy === "supercluster") {
+      return (
+        <SuperclusterPointMarkers
+          config={config}
+          features={data.features}
+          matchingIds={matchingIds}
+          customIcon={customIcon}
+          createClusterIcon={createClusterIcon}
+        />
+      );
+    }
 
   return (
     <>
       <MarkerClusterGroup
-        iconCreateFunction={createClusterIcon}
+        iconCreateFunction={(cluster) => createClusterIcon(cluster.getChildCount())}
         chunkedLoading
         spiderfyOnMaxZoom
         showCoverageOnHover={false}

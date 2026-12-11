@@ -97,6 +97,7 @@ export interface PointLayerConfig {
   color: string;
   // The map file is point_data/<file>.geojson
   file: string;
+  clusterStrategy?: "markercluster" | "supercluster";
   // Properties that together identify one point in this layer's file
   idFields: string[];
   // title: the column whose value heads the popup and names the point; fields: columns shown under hand-written labels

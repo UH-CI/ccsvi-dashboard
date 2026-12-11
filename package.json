@@ -31,6 +31,7 @@
     "react-leaflet-cluster": "^4.0.0",
     "react-router-dom": "^7.18.6",
     "recharts": "^3.8.1",
+    "supercluster": "^9.1.0",
     "zustand": "^5.0.8"
   },
   "devDependencies": {
