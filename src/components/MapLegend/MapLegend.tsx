@@ -13,14 +13,15 @@ interface MapLegendProps {
   metric1Label?: string;
   metric2Label?: string;
   isCount?: boolean;
+  opacity: number;
   // The map's fill for an area with no value, shown as the legend's last entry
   noValueFill: string;
 }
 
 // The "No data" entry: a swatch in the map's hatch
-const NoValueItem = ({ fill }: { fill: string }) => (
+const NoValueItem = ({ fill, opacity }: { fill: string; opacity: number }) => (
   <div className={styles["legend-item"]}>
-    <svg className={styles["legend-item-color"]}>
+    <svg className={styles["legend-item-color"]} style={{ opacity }}>
       <rect width="100%" height="100%" fill={fill} />
     </svg>
     <span>No data</span>
@@ -35,6 +36,7 @@ export const MapLegend: React.FC<MapLegendProps> = ({
   metric1Label,
   metric2Label,
   isCount,
+  opacity,
   noValueFill,
 }) => {
   const [labelsHovered, setLabelsHovered] = useState(false);
@@ -55,7 +57,10 @@ export const MapLegend: React.FC<MapLegendProps> = ({
             : `${fmt(limits[i])} – ${fmt(limits[i + 1])}`;
       items.push(
         <div key={i} className={styles["legend-item"]}>
-          <div className={styles["legend-item-color"]} style={{ backgroundColor: colors[i] }} />
+          <div
+            className={styles["legend-item-color"]}
+            style={{ backgroundColor: colors[i], opacity }}
+          />
           <span>{label}</span>
         </div>,
       );
@@ -86,7 +91,7 @@ export const MapLegend: React.FC<MapLegendProps> = ({
                     <div
                       key={`${rowIdx}-${col}`}
                       className={styles["legend-bivariate-cell"]}
-                      style={{ backgroundColor: color }}
+                      style={{ backgroundColor: color, opacity }}
                     />
                   ))}
                 </div>
@@ -101,13 +106,13 @@ export const MapLegend: React.FC<MapLegendProps> = ({
                 {metric1Label ?? "Metric 1"}
               </span>
             </Tooltip>
-            <NoValueItem fill={noValueFill} />
+            <NoValueItem fill={noValueFill} opacity={opacity} />
           </div>
         </div>
       ) : (
         <div className={styles["legend-items"]}>
           {legendLevels}
-          <NoValueItem fill={noValueFill} />
+          <NoValueItem fill={noValueFill} opacity={opacity} />
         </div>
       )}
     </CollapsibleLegend>
