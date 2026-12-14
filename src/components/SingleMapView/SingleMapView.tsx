@@ -276,6 +276,7 @@ export const SingleMapView: React.FC<SingleMapViewProps> = memo(({ mapId, isPrim
               metric1Label={metricLabel}
               metric2Label={metricLabel2}
               isCount={metricIsCount}
+              opacity={config.opacities[shouldShowHawaiianHomelands ? "hawaiianHomelands" : "census"]}
               noValueFill={noValueFill(mapId)}
             />
           )}
