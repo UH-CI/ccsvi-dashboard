@@ -31,6 +31,7 @@ import { useMapColorScale } from "./hooks/useMapColorScale";
 import { useMetric } from "../../api/queries/metrics";
 import { useBoundary } from "../../api/queries/boundaries";
 import { useMetricValues } from "../../api/queries/metricValues";
+import { MapDataExport } from "../MapDataExport/MapDataExport";
 
 interface SingleMapViewProps {
   mapId: string;
@@ -174,6 +175,8 @@ export const SingleMapView: React.FC<SingleMapViewProps> = memo(({ mapId, isPrim
           </div>
 
           <AddressSearch mapRef={mapRef} />
+
+          {isPrimary && <MapDataExport mapId={mapId} />}
 
           <button
             type="button"

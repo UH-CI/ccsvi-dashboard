@@ -23,8 +23,14 @@ KEY_PATTERN = re.compile(r"[a-z][a-z0-9_]{0,62}")
 
 # Per layer file, the fields each kind of entry must have and may have, as (required, optional).
 # A top-level layer has either subLayers or the file fields; a sub-layer always has the file fields
-LAYER_FIELDS = ({"id", "name", "icon", "color"}, {"description", "displayValues", "metadata", "off", "subLayers"})
-SUB_LAYER_FIELDS = ({"id", "name", "color"}, {"description", "displayValues", "metadata", "off"})
+LAYER_FIELDS = (
+    {"id", "name", "icon", "color"},
+    {"description", "displayValues", "metadata", "off", "subLayers", "exportable"},
+)
+SUB_LAYER_FIELDS = (
+    {"id", "name", "color"},
+    {"description", "displayValues", "metadata", "off", "exportable"},
+)
 # Where a layer's data comes from: author, title and period for the short source line, then the
 # source's own citation where it gives one, else the publisher for an APA citation. A sub-layer's
 # metadata fields replace its parent's
@@ -68,6 +74,7 @@ class Raster:
     zips: list  # the zip, inside RAW_DIR
     inner: str  # path of the source file inside the zip
     nodata: int
+    exportable: bool
 
 
 @dataclass
@@ -84,6 +91,7 @@ class ShapeLayer:
     row_filter: str | None  # SQL condition for rows to keep; None keeps all
     tile_flags: list  # extra tippecanoe settings
     popup_columns: list  # the columns the popup uses or formats
+    exportable: bool
 
 
 @dataclass
@@ -99,6 +107,7 @@ class PointLayer:
     id_fields: list  # the columns that together tell one point from another
     name_column: str  # the column that names each point
     popup_columns: list  # the columns the popup uses or formats
+    exportable: bool
 
 
 # Every layer and sub-layer as (id, entry, parent); a sub-layer's id is "<parent id>.<sub id>"
@@ -134,6 +143,8 @@ def field_problems(kind, entry, required, optional):
         problems.append(f"missing {', '.join(sorted(missing))}")
     if unknown := entry.keys() - required - optional:
         problems.append(f"unknown field {', '.join(sorted(unknown))}")
+    if "exportable" in entry and not isinstance(entry["exportable"], bool):
+        problems.append("exportable must be a boolean")
     display_values = entry.get("displayValues")
     if display_values is not None:
         if not isinstance(display_values, dict):
@@ -280,6 +291,7 @@ def rasters():
             zips=entry["source"]["zips"],
             inner=entry["source"]["inner"],
             nodata=entry["nodata"],
+            exportable=entry.get("exportable", (parent or {}).get("exportable", True)),
         )
         for id_, entry, parent in live_files(read_checked()["rasters"])
     ]
@@ -302,6 +314,7 @@ def shape_layers():
             row_filter=entry.get("rowFilter"),
             tile_flags=entry.get("tileFlags", []),
             popup_columns=popup_columns(entry),
+            exportable=entry.get("exportable", (parent or {}).get("exportable", True)),
         )
         for kind, shape in SHAPES.items()
         for id_, entry, parent in live_files(files[kind])
@@ -323,6 +336,7 @@ def point_layers():
             id_fields=entry["idFields"],
             name_column=entry["popup"]["title"],
             popup_columns=popup_columns(entry),
+            exportable=entry.get("exportable", True),
         )
         for id_, entry, _ in live_files(read_checked()["points"])
     ]

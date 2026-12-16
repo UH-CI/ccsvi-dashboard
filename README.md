@@ -27,3 +27,11 @@ Other scripts: `npm run build`, `npm run lint`, `npm run preview`.
 
 - `.env.development` and `.env.production`: `VITE_API_BASE_URL`, `VITE_DATA_BASE_URL`.
 - On the VM, `.env` in the repo root: the database settings, the HCDP key the API uses, and the basemap key nginx adds.
+
+## Map data downloads
+
+The active map's Export menu bundles its visible, exportable GIS layers into a ZIP. Vector layers are
+included as GeoJSON and saved raster layers as GeoTIFF. Downloads use the map-ready files, not the
+original source archives. To omit a layer from the export menu and ZIP endpoint, set
+`"exportable": false` on its entry in `config/layers/points.json`, `polygons.json`, `lines.json`, or
+`rasters.json`. The default is exportable.

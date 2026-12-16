@@ -58,6 +58,15 @@ export const getGeographies = () => get<GeographiesData>("/api/v1/geographies");
 export const getDatasetTable = (dataset: string) =>
   get<DatasetTable>(`/api/v1/datasets/${dataset}/table`);
 
+export const getMapDataArchive = async (layerIds: string[]): Promise<Blob> => {
+  const params = new URLSearchParams();
+  for (const layerId of layerIds) params.append("layer", layerId);
+  const url = apiUrl(`/api/v1/downloads/map-data?${params}`);
+  const res = await fetch(url);
+  if (!res.ok) throw new ApiError(res.status, url);
+  return res.blob();
+};
+
 export const getMetrics = () => get<MetricCatalog>("/api/v1/metrics");
 
 export const getMetricValues = (key: string) =>

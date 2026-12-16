@@ -22,6 +22,14 @@ export function rasterConfig(id: string): SubRasterLayerConfig {
   return subId ? layer.subLayers!.find((sub) => sub.id === subId)! : layer;
 }
 
+// A sub-layer overrides its parent's export setting; otherwise it inherits it.
+export function rasterExportable(id: string): boolean {
+  const [layerId, subId] = splitLayerId(id);
+  const layer = RASTER_LAYERS.find((item) => item.id === layerId)!;
+  const sub = subId ? layer.subLayers!.find((item) => item.id === subId) : undefined;
+  return (sub?.exportable ?? layer.exportable) !== false;
+}
+
 // The colour bar a raster is drawn with on one map: the user's pick, else its own, else its layer's
 export function rasterColormap(id: string, overrides: Record<string, string> | undefined): string {
   const [layerId] = splitLayerId(id);

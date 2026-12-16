@@ -90,6 +90,7 @@ export interface PointLayerConfig {
   id: string;
   name: string;
   description?: string;
+  exportable?: boolean;
   displayValues?: LayerDisplayValues;
   // Where its data comes from
   metadata?: LayerFileMetadata;
@@ -115,6 +116,7 @@ export interface SubHazardLayerConfig {
   id: string;
   name: string;
   description?: string;
+  exportable?: boolean;
   displayValues?: LayerDisplayValues;
   // Where its data comes from; a sub-layer's holds only what differs from its layer's
   metadata?: LayerFileMetadata;
@@ -140,6 +142,7 @@ export interface SubRasterLayerConfig {
   id: string;
   name: string;
   description?: string;
+  exportable?: boolean;
   // Where its data comes from; a sub-layer's holds only what differs from its layer's
   metadata?: LayerFileMetadata;
   color?: string;

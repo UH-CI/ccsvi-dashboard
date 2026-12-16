@@ -8,7 +8,7 @@ from titiler.core.errors import DEFAULT_STATUS_CODES, add_exception_handlers
 from .caching import compress_and_tag_data_answers
 from .db import close_pool, create_pool
 from .hcdp_data import HcdpFailed, HcdpNotFound
-from .routers import datasets, geographies, hcdp, metrics, points, rasters
+from .routers import datasets, downloads, geographies, hcdp, metrics, points, rasters
 
 
 @asynccontextmanager
@@ -30,6 +30,7 @@ app.add_middleware(
 )
 
 app.include_router(datasets.router)
+app.include_router(downloads.router)
 app.include_router(metrics.router)
 app.include_router(geographies.router)
 app.include_router(points.router)
