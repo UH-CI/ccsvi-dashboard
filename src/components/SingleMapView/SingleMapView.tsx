@@ -32,6 +32,15 @@ import { useMetric } from "../../api/queries/metrics";
 import { useBoundary } from "../../api/queries/boundaries";
 import { useMetricValues } from "../../api/queries/metricValues";
 
+const threeClassBreaks = (limits: number[] | undefined): number[] | null => {
+  if (!limits || limits.length < 2) return null;
+  if (limits.length === 2) return limits;
+  return [
+    limits[Math.floor((limits.length - 1) / 3)],
+    limits[Math.floor((2 * (limits.length - 1)) / 3)],
+  ];
+};
+
 interface SingleMapViewProps {
   mapId: string;
   isPrimary: boolean;
@@ -118,6 +127,7 @@ export const SingleMapView: React.FC<SingleMapViewProps> = memo(({ mapId, isPrim
 
   const visiblePointLayerIds = useMapLayersStore((state) => state.points[mapId]);
   const visibleHazardIds = useMapLayersStore((state) => state.hazards[mapId]);
+  const activeRaster = useMapLayersStore((state) => state.rasters[mapId]);
 
   const shouldShowHawaiianHomelands = metricInfo?.dataset.hawaiian_homelands ?? false;
 
@@ -144,6 +154,12 @@ export const SingleMapView: React.FC<SingleMapViewProps> = memo(({ mapId, isPrim
     isCount: metricIsCount,
     noValueFill: noValueFill(mapId),
   });
+  const boundaryBreaks1 = threeClassBreaks(
+    bivariateColorScale?.limits1 ?? colorScale?.limits,
+  );
+  const boundaryBreaks2 = bivariateColorScale
+    ? threeClassBreaks(bivariateColorScale.limits2)
+    : null;
 
   const shouldRenderCountyBoundariesBackground =
     metricInfo && shouldShowHawaiianHomelands && countyBoundaries;
@@ -232,6 +248,8 @@ export const SingleMapView: React.FC<SingleMapViewProps> = memo(({ mapId, isPrim
               label1={metricLabel}
               label2={metricLabel2}
               getColor={getColor}
+              boundaryBreaks1={boundaryBreaks1}
+              boundaryBreaks2={boundaryBreaks2}
             />
           )}
 
@@ -277,6 +295,11 @@ export const SingleMapView: React.FC<SingleMapViewProps> = memo(({ mapId, isPrim
               metric2Label={metricLabel2}
               isCount={metricIsCount}
               noValueFill={noValueFill(mapId)}
+              boundaryEncoding={
+                activeRaster && boundaryBreaks1
+                  ? { breaks1: boundaryBreaks1, breaks2: boundaryBreaks2 ?? undefined }
+                  : undefined
+              }
             />
           )}
         </LegendContainer>

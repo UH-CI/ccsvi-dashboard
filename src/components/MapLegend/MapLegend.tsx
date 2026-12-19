@@ -15,6 +15,7 @@ interface MapLegendProps {
   isCount?: boolean;
   // The map's fill for an area with no value, shown as the legend's last entry
   noValueFill: string;
+  boundaryEncoding?: { breaks1: number[]; breaks2?: number[] };
 }
 
 // The "No data" entry: a swatch in the map's hatch
@@ -36,6 +37,7 @@ export const MapLegend: React.FC<MapLegendProps> = ({
   metric2Label,
   isCount,
   noValueFill,
+  boundaryEncoding,
 }) => {
   const [labelsHovered, setLabelsHovered] = useState(false);
 
@@ -63,11 +65,66 @@ export const MapLegend: React.FC<MapLegendProps> = ({
     return items;
   }, [bivariate, limits, colors, isCount]);
 
-  if (!bivariate && (!limits || !colors)) return null;
+  if (!boundaryEncoding && !bivariate && (!limits || !colors)) return null;
+
+  const formatValue = (value: number) => (isCount ? value.toFixed(0) : `${Math.round(value)}%`);
+  const boundaryWidths = [0.75, 1.4, 2.2];
+  const boundaryPatterns: Array<"dotted" | "dashed" | "solid"> = ["dotted", "dashed", "solid"];
 
   return (
     <CollapsibleLegend title={title} icon={<LayersIcon className={styles["legend-icon"]} />} order={1}>
-      {bivariate ? (
+      {boundaryEncoding ? (
+        boundaryEncoding.breaks2 ? (
+          <div className={styles["legend-bivariate"]}>
+            <span className={styles["legend-bivariate-label-y"]}>{metric2Label ?? "Metric 2"}</span>
+            <div className={styles["legend-bivariate-right"]}>
+              <div className={styles["legend-bivariate-grid"]}>
+                {[2, 1, 0].map((row) => (
+                  <div key={row} className={styles["legend-bivariate-row"]}>
+                    {[0, 1, 2].map((column) => (
+                      <div key={column} className={styles["legend-bivariate-cell"]}>
+                        <span
+                          className={styles["legend-boundary-line"]}
+                          style={{
+                            borderTopWidth: `${boundaryWidths[column]}px`,
+                            borderTopStyle: boundaryPatterns[row],
+                          }}
+                        />
+                      </div>
+                    ))}
+                  </div>
+                ))}
+              </div>
+              <span className={styles["legend-bivariate-label-x"]}>
+                Width: {metric1Label ?? "Metric 1"} low-to-high / Pattern:{" "}
+                {metric2Label ?? "Metric 2"} low-to-high
+              </span>
+              <NoValueItem fill={noValueFill} />
+            </div>
+          </div>
+        ) : (
+          <div className={styles["legend-items"]}>
+            {boundaryWidths.map((width, index) => {
+              const label =
+                index === 0
+                  ? `≤ ${formatValue(boundaryEncoding.breaks1[0])}`
+                  : index === 1
+                    ? `> ${formatValue(boundaryEncoding.breaks1[0])} – ≤ ${formatValue(boundaryEncoding.breaks1[1])}`
+                    : `> ${formatValue(boundaryEncoding.breaks1[1])}`;
+              return (
+                <div key={index} className={styles["legend-item"]}>
+                  <span
+                    className={styles["legend-boundary-line"]}
+                    style={{ borderTopWidth: `${width}px` }}
+                  />
+                  <span>{label}</span>
+                </div>
+              );
+            })}
+            <NoValueItem fill={noValueFill} />
+          </div>
+        )
+      ) : bivariate ? (
         <div className={styles["legend-bivariate"]}>
           <Tooltip title={<span>{metric2Label ?? ""}</span>} placement="left" open={labelsHovered}>
             <span

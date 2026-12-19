@@ -46,6 +46,15 @@
   }
 }
 
+.legend-boundary-line {
+  display: inline-block;
+  flex: 0 0 20px;
+  width: 20px;
+  margin-right: 5px;
+  border-top-style: solid;
+  border-top-color: #263238;
+}
+
 .legend-bivariate {
   display: flex;
   flex-direction: row;
@@ -93,6 +102,13 @@
   &-cell {
     width: 20px;
     height: 20px;
+    display: flex;
+    align-items: center;
+  }
+
+  .legend-boundary-line {
+    width: 100%;
+    margin: 0;
   }
 }
 

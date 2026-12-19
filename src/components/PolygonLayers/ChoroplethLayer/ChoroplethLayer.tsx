@@ -24,6 +24,8 @@ interface ChoroplethLayerProps {
   label1: string;
   label2?: string;
   getColor: (value: number | null, value2?: number | null) => string;
+  boundaryBreaks1: number[] | null;
+  boundaryBreaks2: number[] | null;
 }
 
 // Block groups or Hawaiian Homelands coloured by the map's indicator; clicking one selects it and
@@ -36,6 +38,8 @@ export const ChoroplethLayer: React.FC<ChoroplethLayerProps> = ({
   label1,
   label2,
   getColor,
+  boundaryBreaks1,
+  boundaryBreaks2,
 }) => {
   const config = POLYGON_LAYERS[homelands ? "hawaiianHomelands" : "censusBlockGroups"];
   const data = useBoundary(homelands ? "homelands" : "blockGroups") as
@@ -68,6 +72,7 @@ export const ChoroplethLayer: React.FC<ChoroplethLayerProps> = ({
 
       const metricValue = metric1.getData(geoid).value;
       const metricValue2 = metric2?.getData(geoid).value ?? undefined;
+      const noValue = metricValue === null || (metric2 !== null && metricValue2 == null);
 
       const outOfRange =
         (filterRange != null &&
@@ -78,7 +83,48 @@ export const ChoroplethLayer: React.FC<ChoroplethLayerProps> = ({
           (metricValue2 < filterRange2[0] || metricValue2 > filterRange2[1]));
 
       const fillColor = outOfRange ? OUTSIDE_RANGE_FILL : getColor(metricValue, metricValue2);
-      const noValue = metricValue === null || (metric2 !== null && metricValue2 == null);
+
+      if (raster) {
+        const classOf = (value: number | null | undefined, breaks: number[] | null) =>
+          value == null || !breaks ? 1 : value <= breaks[0] ? 0 : value <= breaks[1] ? 1 : 2;
+        const primaryClass = classOf(metricValue, boundaryBreaks1);
+        const comparisonClass = classOf(metricValue2, boundaryBreaks2);
+        const weight = [0.75, 1.4, 2.2][primaryClass];
+        const dashArray = metric2 ? ["1, 4", "5, 3", undefined][comparisonClass] : undefined;
+        const encodingStyle: StyleConfig = {
+          fillColor,
+          fillOpacity: noValue ? 0.45 : 0,
+          color:
+            filteredGeoids != null && !filteredGeoids.has(geoid)
+              ? "#888888"
+              : outOfRange
+                ? OUTSIDE_RANGE_OUTLINE
+                : "#263238",
+          weight,
+          opacity: filteredGeoids != null && !filteredGeoids.has(geoid) ? 0.45 : 0.9,
+          ...(dashArray && { dashArray }),
+        };
+
+        if (filteredGeoids != null && !filteredGeoids.has(geoid)) {
+          return {
+            ...encodingStyle,
+            fillColor: noValue ? fillColor : "transparent",
+            fillOpacity: noValue ? 0.45 : 0,
+            weight: 0.6,
+          };
+        }
+
+        if (filteredGeoids != null) {
+          return {
+            ...encodingStyle,
+            color: config.styles.filterMatch.color as string,
+            weight: 2.6,
+            opacity: 1,
+          };
+        }
+
+        return encodingStyle;
+      }
 
       if (filteredGeoids != null) {
         if (filteredGeoids.has(geoid)) {
@@ -91,9 +137,6 @@ export const ChoroplethLayer: React.FC<ChoroplethLayerProps> = ({
         // Left out by the Filter; an area with no value keeps its hatch so it still reads as "no value"
         return { ...config.styles.disabled, ...(noValue && { fillColor }) } as StyleConfig;
       }
-
-      // With a raster under it, the area is an outline so the raster shows through
-      if (raster) return { ...config.styles.background, fillColor } as StyleConfig;
 
       return {
         ...config.styles.default,
@@ -109,6 +152,8 @@ export const ChoroplethLayer: React.FC<ChoroplethLayerProps> = ({
       getColor,
       filteredGeoids,
       raster,
+      boundaryBreaks1,
+      boundaryBreaks2,
       filterRange,
       filterRange2,
     ],
@@ -116,6 +161,13 @@ export const ChoroplethLayer: React.FC<ChoroplethLayerProps> = ({
 
   const getHighlightStyle = useCallback(
     (feature: AreaFeature, baseStyle: StyleConfig | undefined): StyleConfig => {
+      if (raster) {
+        return {
+          ...config.styles.highlight,
+          fillColor: baseStyle?.fillColor || config.styles.default.fillColor,
+          fillOpacity: baseStyle?.fillOpacity ?? 0,
+        } as StyleConfig;
+      }
       const base = {
         ...config.styles.highlight,
         fillColor: baseStyle?.fillColor || config.styles.default.fillColor,
@@ -125,7 +177,7 @@ export const ChoroplethLayer: React.FC<ChoroplethLayerProps> = ({
       }
       return base;
     },
-    [config, filteredGeoids, isMatched],
+    [config, filteredGeoids, isMatched, raster],
   );
 
   // Selects the clicked area, or clears the selection when it's the one already selected
