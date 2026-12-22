@@ -1,5 +1,6 @@
 import React, { useCallback, useLayoutEffect, useRef, useState } from "react";
 import { Typography, Button, Paper, Divider, Box, Chip, Tooltip, IconButton } from "@mui/material";
+import { Link } from "react-router-dom";
 import {
   Camera,
   CloudQueue,
@@ -222,9 +223,11 @@ export const ControlPanel: React.FC<ControlPanelProps> = ({
     <Paper className={styles["top-bar"]} elevation={3}>
       {/* Brand */}
       <Box className={styles["top-bar-brand"]}>
-        <Typography variant="subtitle1" className={styles["top-bar-title"]}>
-          CCSVI
-        </Typography>
+        <Link to="/" className={styles["top-bar-home-link"]} aria-label="CCSVI home">
+          <Typography variant="subtitle1" className={styles["top-bar-title"]}>
+            CCSVI
+          </Typography>
+        </Link>
         <Chip
           label={`${visibleMaps.length}/${maps.length}`}
           size="small"

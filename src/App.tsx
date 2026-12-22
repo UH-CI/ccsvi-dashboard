@@ -1,15 +1,40 @@
 import React, { useCallback, useRef, useState } from "react";
+import { Navigate, Route, Routes, useLocation } from "react-router-dom";
 import styles from "./App.module.scss";
 import { ControlPanel } from "./components/ControlPanel/ControlPanel";
 import { MultiMapContainer } from "./components/MultiMapContainer/MultiMapContainer";
 import { TableViewer } from "./components/TableViewer/TableViewer";
+import { LandingPage } from "./pages/LandingPage";
 import { usePrimaryMapState } from "./stores/useMapStore";
 import { useMetric } from "./api/queries/metrics";
 import { useStartupData } from "./api/queries/startup";
 import { useUrlSync } from "./hooks/useUrlSync";
 import { takeMapSnapshot } from "./utils/snapshotUtils";
+import { isUrlKey } from "./utils/urlSerializer";
 
 const App: React.FC = () => {
+  const location = useLocation();
+  const hasSharedMapState = Array.from(new URLSearchParams(location.search).keys()).some(isUrlKey);
+
+  return (
+    <Routes>
+      <Route
+        path="/"
+        element={
+          hasSharedMapState ? (
+            <Navigate to={`/map${location.search}${location.hash}`} replace />
+          ) : (
+            <LandingPage />
+          )
+        }
+      />
+      <Route path="/map" element={<MapDashboard />} />
+      <Route path="*" element={<Navigate to="/" replace />} />
+    </Routes>
+  );
+};
+
+const MapDashboard: React.FC = () => {
   const [isGridView, setIsGridView] = useState(true);
   const multiMapContainerRef = useRef<HTMLDivElement>(null);
 

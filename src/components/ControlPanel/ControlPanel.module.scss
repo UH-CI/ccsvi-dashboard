@@ -44,6 +44,21 @@
   color: #111;
 }
 
+.top-bar-home-link {
+  border-radius: 4px;
+  color: inherit;
+  text-decoration: none;
+
+  &:hover .top-bar-title {
+    color: #1976d2;
+  }
+
+  &:focus-visible {
+    outline: 2px solid #1976d2;
+    outline-offset: 3px;
+  }
+}
+
 .map-count-chip {
   font-size: 0.6875rem;
 }
