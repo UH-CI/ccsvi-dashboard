@@ -90,38 +90,32 @@ export const takeMapSnapshot = async (
   targetElement: HTMLElement,
   options: SnapshotOptions = {},
 ): Promise<void> => {
-  try {
-    // Wait a moment for any pending map updates to complete
-    await new Promise((resolve) => setTimeout(resolve, 200));
+  // Wait a moment for any pending map updates to complete
+  await new Promise((resolve) => setTimeout(resolve, 200));
 
-    // Wait for all elements to load
-    await waitForMapElements(targetElement);
+  // Wait for all elements to load
+  await waitForMapElements(targetElement);
 
-    // Loaded on first use, so the library isn't part of the app's first download
-    const domToImage = (await import("dom-to-image-more")).default;
+  // Loaded on first use, so the library isn't part of the app's first download
+  const domToImage = (await import("dom-to-image-more")).default;
 
-    const dataUrl = await domToImage.toPng(targetElement, {
-      bgcolor: "#ffffff",
-      style: {
-        transform: "scale(1)",
-        transformOrigin: "top left",
-      },
-      // Keep all map layers, just leave out the attribution and zoom controls
-      filter: (node: HTMLElement) =>
-        !node.classList ||
-        (!node.classList.contains("leaflet-control-attribution") &&
-          !node.classList.contains("leaflet-bar")),
-    });
+  const dataUrl = await domToImage.toPng(targetElement, {
+    bgcolor: "#ffffff",
+    style: {
+      transform: "scale(1)",
+      transformOrigin: "top left",
+    },
+    // Keep all map layers, just leave out the attribution and zoom controls
+    filter: (node: HTMLElement) =>
+      !node.classList ||
+      (!node.classList.contains("leaflet-control-attribution") &&
+        !node.classList.contains("leaflet-bar")),
+  });
 
-    // Convert data URL to blob
-    const response = await fetch(dataUrl);
-    const blob = await response.blob();
+  // Convert data URL to blob
+  const response = await fetch(dataUrl);
+  const blob = await response.blob();
 
-    const filename = generateSnapshotFilename(options);
-    downloadBlob(blob, filename);
-  } catch (error) {
-    throw new Error(
-      `Failed to take snapshot: ${error instanceof Error ? error.message : "Unknown error"}`,
-    );
-  }
+  const filename = generateSnapshotFilename(options);
+  downloadBlob(blob, filename);
 };
