@@ -190,11 +190,11 @@ export const LandingPage: React.FC = () => (
       <div className={styles.featureIntro}>
         <span className={styles.sectionKicker}>Your workspace</span>
         <h2>
-          One map.
+          Multiple map capability.
           <br />
           <em>Many ways to explore.</em>
         </h2>
-        <p>Use a few tools or take a deeper look. You’re in control of the view.</p>
+        <p>Take a deeper dive with different capabilities.</p>
         <Link className={styles.featureLink} to="/map">
           Explore the dashboard <ArrowForward />
         </Link>
@@ -212,21 +212,6 @@ export const LandingPage: React.FC = () => (
           </article>
         ))}
       </div>
-    </section>
-
-    <section className={styles.cta}>
-      <div className={styles.ctaPattern} />
-      <div className={styles.ctaCopy}>
-        <span className={styles.sectionKicker}>Ready when you are</span>
-        <h2>
-          Let’s explore
-          <br />
-          what’s happening <em>here.</em>
-        </h2>
-      </div>
-      <Link className={styles.ctaButton} to="/map">
-        Open the dashboard <ArrowForward />
-      </Link>
     </section>
 
     <footer className={styles.footer}>
