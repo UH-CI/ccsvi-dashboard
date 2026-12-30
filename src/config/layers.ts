@@ -43,8 +43,8 @@ export const POLYGON_LAYERS = {
     popup: {
       title: "Census Block Group",
       fields: [
-        { key: "geoid20", label: "Geo ID" },
-        { key: "pop20", label: "2020 Population" },
+        { key: "geoid20", label: "GeoID" },
+        { key: "pop20", label: "Population (2020)" },
       ],
     },
     styles: {
@@ -98,8 +98,8 @@ export const POLYGON_LAYERS = {
     popup: {
       title: "Hawaiian Homeland",
       fields: [
-        { key: "GEOID", label: "Geo ID" },
-        { key: "population", label: "Population" },
+        { key: "GEOID", label: "GeoID" },
+        { key: "NAME", label: "Name" },
       ],
     },
     styles: {
@@ -153,7 +153,7 @@ export const POLYGON_LAYERS = {
       title: "County",
       fields: [
         { key: "NAME20", label: "County Name" },
-        { key: "POP20", label: "2020 Population" },
+        { key: "POP20", label: "Population (2020)" },
       ],
     },
     styles: {

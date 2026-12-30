@@ -22,7 +22,14 @@
             "zips": ["polygon/hazards/Sea Level Rise Data.zip", "Sea Level Rise Data/slr_potent_fld_hwys_all.shp.zip"],
             "inner": "slr_potent_fld_hwys_0_pt_5_ft.shp"
           },
-          "popup": {"fields": [{"key": "NAME", "label": "Highway"}]}
+          "popup": {
+            "fields": [
+              {"key": "SEGMENTID", "label": "Segment ID"},
+              {"key": "NAME", "label": "Name"},
+              {"key": "ROUTE_NUM", "label": "Route Number"},
+              {"key": "Shape_Leng", "label": "Segment Length"}
+            ]
+          }
         },
         {
           "id": "1.1ft_pfh",
@@ -34,7 +41,14 @@
             "zips": ["polygon/hazards/Sea Level Rise Data.zip", "Sea Level Rise Data/slr_potent_fld_hwys_all.shp.zip"],
             "inner": "slr_potent_fld_hwys_1_pt_1_ft.shp"
           },
-          "popup": {"fields": [{"key": "NAME", "label": "Highway"}]}
+          "popup": {
+            "fields": [
+              {"key": "SEGMENTID", "label": "Segment ID"},
+              {"key": "NAME", "label": "Name"},
+              {"key": "ROUTE_NUM", "label": "Route Number"},
+              {"key": "Shape_Leng", "label": "Segment Length"}
+            ]
+          }
         },
         {
           "id": "2.0ft_pfh",
@@ -46,7 +60,15 @@
             "zips": ["polygon/hazards/Sea Level Rise Data.zip", "Sea Level Rise Data/slr_potent_fld_hwys_all.shp.zip"],
             "inner": "slr_potent_fld_hwys_2_pt_0_ft.shp"
           },
-          "popup": {"fields": [{"key": "NAME", "label": "Highway"}]}
+          "popup": {
+            "fields": [
+              {"key": "SEGMENTID", "label": "Segment ID"},
+              {"key": "NAME", "label": "Name"},
+              {"key": "ROUTE_NUM", "label": "Route Number"},
+              {"key": "Shape_Leng", "label": "Segment Length"},
+              {"key": "PAVED", "label": "Paved"}
+            ]
+          }
         },
         {
           "id": "3.2ft_pfh",
@@ -58,7 +80,12 @@
             "zips": ["polygon/hazards/Sea Level Rise Data.zip", "Sea Level Rise Data/slr_potent_fld_hwys_all.shp.zip"],
             "inner": "slr_potent_fld_hwys_3_pt_2_ft.shp"
           },
-          "popup": {"fields": [{"key": "NAME", "label": "Highway"}]}
+          "popup": {
+            "fields": [
+              {"key": "NAME", "label": "Name"},
+              {"key": "Shape_Leng", "label": "Segment Length"}
+            ]
+          }
         }
       ]
     },
@@ -81,9 +108,12 @@
       },
       "popup": {
         "fields": [
-          {"key": "ISLAND", "label": "Island"},
+          {"key": "ROUTE", "label": "Route"},
+          {"key": "BMP", "label": "Begin Milepost"},
+          {"key": "EMP", "label": "End Milepost"},
           {"key": "TYPE", "label": "Type"},
-          {"key": "MATERIAL", "label": "Material"}
+          {"key": "MATERIAL", "label": "Material"},
+          {"key": "LENGTH", "label": "Length"}
         ]
       }
     },
@@ -108,6 +138,13 @@
           "source": {
             "zips": ["line/HI_All_Counties_Roads.zip", "centerlines_haw.shp.zip"],
             "inner": "centerlines_haw.shp"
+          },
+          "popup": {
+            "fields": [
+              {"key": "FULLNAME", "label": "Street Name"},
+              {"key": "CLASS", "label": "Road Class"},
+              {"key": "Shape_Leng", "label": "Segment Length"}
+            ]
           }
         },
         {
@@ -125,6 +162,14 @@
           "source": {
             "zips": ["line/HI_All_Counties_Roads.zip", "centerlines_kau.shp.zip"],
             "inner": "centerlines_kau.shp"
+          },
+          "popup": {
+            "fields": [
+              {"key": "fullname", "label": "Street Name"},
+              {"key": "roadclass", "label": "Road Class"},
+              {"key": "onewaydir", "label": "One Way"},
+              {"key": "Shape_Leng", "label": "Segment Length"}
+            ]
           }
         },
         {
@@ -141,6 +186,13 @@
           "source": {
             "zips": ["line/HI_All_Counties_Roads.zip", "roads_mau.shp.zip"],
             "inner": "roads_mau.shp"
+          },
+          "popup": {
+            "fields": [
+              {"key": "FULLNAME", "label": "Street Name"},
+              {"key": "ROADCLASS", "label": "Road Class"},
+              {"key": "Shape_Leng", "label": "Segment Length"}
+            ]
           }
         },
         {
@@ -158,6 +210,14 @@
           "source": {
             "zips": ["line/HI_All_Counties_Roads.zip", "streets_oah.shp.zip"],
             "inner": "streets_oah.shp"
+          },
+          "popup": {
+            "fields": [
+              {"key": "fullname", "label": "Street Name"},
+              {"key": "street_cla", "label": "Road Class"},
+              {"key": "oneway", "label": "One Way"},
+              {"key": "Shape_Leng", "label": "Segment Length"}
+            ]
           }
         }
       ]

@@ -30,7 +30,14 @@
       "file": "Hospitals",
       "source": {"zips": ["point_data/Hospitals.zip"], "inner": "Hospitals.shp"},
       "idFields": ["objectid"],
-      "popup": {"title": "name"}
+      "popup": {
+        "title": "name",
+        "fields": [
+          {"key": "licensed_b", "label": "Licensed Beds"},
+          {"key": "critical_a", "label": "Critical Access Hospital"},
+          {"key": "provider_n", "label": "Provider Number"}
+        ]
+      }
     },
     {
       "id": "police_stations",
@@ -54,8 +61,13 @@
       "icon": "FaHouseUser",
       "color": "#00CC00",
       "displayValues": {
-        "CAPACITY": {
-          "0": "Unknown"
+        "PETS": {
+          "Y": "Yes",
+          "N": "No"
+        },
+        "SP_NEEDS": {
+          "Y": "Yes",
+          "N": "No"
         }
       },
       "metadata": {
@@ -70,8 +82,12 @@
       "popup": {
         "title": "BUSNAME",
         "fields": [
+          {"key": "OBJECTID", "label": "Object ID"},
           {"key": "ADDRESS", "label": "Address"},
-          {"key": "PLACENAME", "label": "Location"}
+          {"key": "CAPACITY", "label": "Shelter Capacity"},
+          {"key": "PETS", "label": "Pets Allowed"},
+          {"key": "SP_NEEDS", "label": "Accommodates Special Needs"},
+          {"key": "EVAC_ZONE", "label": "Evacuation Zone"}
         ]
       }
     },
@@ -93,8 +109,8 @@
       "popup": {
         "title": "name",
         "fields": [
-          {"key": "address", "label": "Address"},
-          {"key": "city", "label": "City"}
+          {"key": "objectid", "label": "Object ID"},
+          {"key": "type", "label": "Type"}
         ]
       }
     },
@@ -115,8 +131,9 @@
       "popup": {
         "title": "sch_name",
         "fields": [
-          {"key": "address", "label": "Address"},
-          {"key": "city", "label": "City"}
+          {"key": "sch_type", "label": "School Type"},
+          {"key": "grade_From", "label": "Grade From"},
+          {"key": "grade_To", "label": "Grade To"}
         ]
       }
     },
@@ -138,8 +155,8 @@
       "popup": {
         "title": "school",
         "fields": [
-          {"key": "address", "label": "Address"},
-          {"key": "city", "label": "City"}
+          {"key": "grades", "label": "Grades"},
+          {"key": "enrollment", "label": "Enrollment"}
         ]
       }
     },
@@ -167,9 +184,11 @@
       "popup": {
         "title": "structure_",
         "fields": [
-          {"key": "structure_", "label": "Structure ID"},
-          {"key": "year_built", "label": "Year Built"},
-          {"key": "bridge_con", "label": "Bridge Condition"}
+          {"key": "objectid", "label": "Object ID"},
+          {"key": "adt_029", "label": "Average Daily Traffic"},
+          {"key": "bridge_con", "label": "Bridge Condition"},
+          {"key": "lowest_rat", "label": "Condition Rating"},
+          {"key": "operating_", "label": "Operating Vehicle Load Capacity (tons)"}
         ]
       }
     },
@@ -189,7 +208,15 @@
       "file": "Wastewater_Treatment_Plants",
       "source": {"zips": ["point_data/Wastewater_Treatment_Plants.zip"], "inner": "Wastewater_Treatment_Plants.shp"},
       "idFields": ["objectid"],
-      "popup": {"title": "wwtp_name", "fields": [{"key": "county", "label": "County"}]}
+      "popup": {
+        "title": "wwtp_name",
+        "fields": [
+          {"key": "objectid", "label": "Object ID"},
+          {"key": "type", "label": "Type"},
+          {"key": "owner_type", "label": "Owner Type"},
+          {"key": "class", "label": "Class"}
+        ]
+      }
     },
     {
       "id": "airports",

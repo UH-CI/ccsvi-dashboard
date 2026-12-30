@@ -18,16 +18,22 @@
           "name": "Coastal High Risk",
           "description": "Elevated coastal flood risk can increase exposure to flooding and inundation.",
           "color": "#0000FF",
+          "displayValues": {"sfha_tf": {"T": "Yes", "F": "No"}, "depth": {"-9999": "Not available"}},
           "file": "Flood_Hazard_VE",
           "source": {
             "zips": ["polygon/hazards/Flood_Hazard_Areas_(DFIRM)_-_Statewide.zip"],
             "inner": "Flood_Hazard_Areas_(DFIRM)_-_Statewide.shp"
           },
-          "keep": ["fld_zone", "sfha_tf", "static_bfe", "depth"],
+          "keep": ["objectid", "fld_zone", "sfha_tf", "static_bfe", "depth", "st_areasha", "st_perimet"],
           "rowFilter": "fld_zone = 'VE'",
           "popup": {
             "fields": [
-              {"key": "fld_zone", "label": "Flood Zone"}
+              {"key": "objectid", "label": "Object ID"},
+              {"key": "fld_zone", "label": "Flood Zone"},
+              {"key": "sfha_tf", "label": "Special Flood Hazard Area"},
+              {"key": "depth", "label": "Depth"},
+              {"key": "st_areasha", "label": "Polygon Area"},
+              {"key": "st_perimet", "label": "Polygon Perimeter"}
             ]
           }
         },
@@ -36,16 +42,22 @@
           "name": "Base Flood Area",
           "description": "The estimated base floodplain represents locations with a 1% annual chance of flooding and greater potential for flood exposure.",
           "color": "#1313c2",
+          "displayValues": {"sfha_tf": {"T": "Yes", "F": "No"}, "depth": {"-9999": "Not available"}},
           "file": "Flood_Hazard_AE",
           "source": {
             "zips": ["polygon/hazards/Flood_Hazard_Areas_(DFIRM)_-_Statewide.zip"],
             "inner": "Flood_Hazard_Areas_(DFIRM)_-_Statewide.shp"
           },
-          "keep": ["fld_zone", "sfha_tf", "static_bfe", "depth"],
+          "keep": ["objectid", "fld_zone", "sfha_tf", "static_bfe", "depth", "st_areasha", "st_perimet"],
           "rowFilter": "fld_zone = 'AE'",
           "popup": {
             "fields": [
-              {"key": "fld_zone", "label": "Flood Zone"}
+              {"key": "objectid", "label": "Object ID"},
+              {"key": "fld_zone", "label": "Flood Zone"},
+              {"key": "sfha_tf", "label": "Special Flood Hazard Area"},
+              {"key": "depth", "label": "Depth"},
+              {"key": "st_areasha", "label": "Polygon Area"},
+              {"key": "st_perimet", "label": "Polygon Perimeter"}
             ]
           }
         },
@@ -54,15 +66,23 @@
           "name": "Shallow Sheet Flow",
           "description": "Shallow, flowing water during flood events can increase exposure to localized flooding.",
           "color": "#161691",
+          "displayValues": {"sfha_tf": {"T": "Yes", "F": "No"}, "depth": {"-9999": "Not available"}},
           "file": "Flood_Hazard_AO",
           "source": {
             "zips": ["polygon/hazards/Flood_Hazard_Areas_(DFIRM)_-_Statewide.zip"],
             "inner": "Flood_Hazard_Areas_(DFIRM)_-_Statewide.shp"
           },
-          "keep": ["fld_zone", "sfha_tf", "static_bfe", "depth"],
+          "keep": ["objectid", "fld_zone", "sfha_tf", "static_bfe", "depth", "st_areasha", "st_perimet"],
           "rowFilter": "fld_zone = 'AO'",
           "popup": {
-            "fields": [{"key": "fld_zone", "label": "Flood Zone"}]
+            "fields": [
+              {"key": "objectid", "label": "Object ID"},
+              {"key": "fld_zone", "label": "Flood Zone"},
+              {"key": "sfha_tf", "label": "Special Flood Hazard Area"},
+              {"key": "depth", "label": "Depth"},
+              {"key": "st_areasha", "label": "Polygon Area"},
+              {"key": "st_perimet", "label": "Polygon Perimeter"}
+            ]
           }
         },
         {
@@ -70,16 +90,22 @@
           "name": "Shallow Ponding",
           "description": "Low lying areas where water may collect during flood events can experience increased localized flood exposure.",
           "color": "#12126e",
+          "displayValues": {"sfha_tf": {"T": "Yes", "F": "No"}, "depth": {"-9999": "Not available"}},
           "file": "Flood_Hazard_AH",
           "source": {
             "zips": ["polygon/hazards/Flood_Hazard_Areas_(DFIRM)_-_Statewide.zip"],
             "inner": "Flood_Hazard_Areas_(DFIRM)_-_Statewide.shp"
           },
-          "keep": ["fld_zone", "sfha_tf", "static_bfe", "depth"],
+          "keep": ["objectid", "fld_zone", "sfha_tf", "static_bfe", "depth", "st_areasha", "st_perimet"],
           "rowFilter": "fld_zone = 'AH'",
           "popup": {
             "fields": [
-              {"key": "fld_zone", "label": "Flood Zone"}
+              {"key": "objectid", "label": "Object ID"},
+              {"key": "fld_zone", "label": "Flood Zone"},
+              {"key": "sfha_tf", "label": "Special Flood Hazard Area"},
+              {"key": "depth", "label": "Depth"},
+              {"key": "st_areasha", "label": "Polygon Area"},
+              {"key": "st_perimet", "label": "Polygon Perimeter"}
             ]
           }
         },
@@ -524,18 +550,18 @@
         "zips": ["polygon/hazards/Hawaii_Brightfields_Initiative_Data.zip"],
         "inner": "Hawaii_Brightfields_Initiative_Data.shp"
       },
-      "keep": ["objectid", "tmk_txt", "county", "island", "site___fac", "site_owner", "site_addre", "city", "zip_code", "pcsf_land", "historic_u", "current_de", "proposed_u", "urban_area", "distance_t", "epa_site_i", "doh_brownf", "heer_facil", "ehmp__y_n_", "potential", "heer_asses", "heer_respo", "nature_of", "nature_o_1", "st_areasha", "st_perimet"],
+      "keep": ["objectid", "tmk_txt", "county", "island", "site___fac", "site_owner", "site_addre", "city", "zip_code", "pcsf_land", "historic_u", "current_de", "proposed_u", "urban_area", "distance_t", "epa_site_i", "doh_brownf", "heer_facil", "ehmp__y_n_", "potential", "heer_asses", "heer_respo", "nature_of", "nature_o_1", "st_areasha", "st_perimet", "data_sou_1"],
       "popup": {
         "fields": [
-          {"key": "city", "label": "City"},
-          {"key": "county", "label": "County"},
-          {"key": "island", "label": "Island"},
-          {"key": "site___fac", "label": "Site/Facility name"},
-          {"key": "site_addre", "label": "Address"},
-          {"key": "heer_asses", "label": "Hazardous Waste Assessment"},
-          {"key": "heer_respo", "label": "Hazardous Waste Response"},
-          {"key": "nature_of", "label": "Nature of Contamination"},
-          {"key": "nature_o_1", "label": "Nature of Contamination 1"}
+          {"key": "objectid", "label": "Object ID"},
+          {"key": "site___fac", "label": "Site / Facility Name"},
+          {"key": "site_owner", "label": "Site Owner"},
+          {"key": "current_de", "label": "Current Development"},
+          {"key": "historic_u", "label": "Historic Use"},
+          {"key": "nature_o_1", "label": "Contamination Type"},
+          {"key": "potential", "label": "Hazard / Controls"},
+          {"key": "heer_asses", "label": "HEER Assessment"},
+          {"key": "data_sou_1", "label": "Data Source"}
         ]
       }
     },
@@ -556,18 +582,19 @@
         "zips": ["polygon/hazards/Hawaii_Brightfields_Initiative_Data.zip"],
         "inner": "Hawaii_Brightfields_Initiative_Data.shp"
       },
-      "keep": ["objectid", "tmk_txt", "county", "island", "site___fac", "site_owner", "site_addre", "city", "zip_code", "pcsf_land", "historic_u", "current_de", "proposed_u", "urban_area", "distance_t", "epa_site_i", "doh_brownf", "heer_facil", "ehmp__y_n_", "potential", "heer_asses", "heer_respo", "nature_of", "nature_o_1", "st_areasha", "st_perimet", "heer_res_1", "landfill_s", "landfill_y", "landfill_o", "landfill_1"],
+      "keep": ["objectid", "tmk_txt", "county", "island", "site___fac", "site_owner", "site_addre", "city", "zip_code", "pcsf_land", "historic_u", "current_de", "proposed_u", "urban_area", "distance_t", "epa_site_i", "doh_brownf", "heer_facil", "ehmp__y_n_", "potential", "heer_asses", "heer_respo", "nature_of", "nature_o_1", "st_areasha", "st_perimet", "heer_res_1", "landfill_s", "landfill_y", "landfill_o", "landfill_1", "data_sou_1"],
       "rowFilter": "known_land = 'Y'",
       "popup": {
         "fields": [
-          {"key": "city", "label": "City"},
-          {"key": "county", "label": "County"},
-          {"key": "island", "label": "Island"},
-          {"key": "site_addre", "label": "Address"},
-          {"key": "site___fac", "label": "Site/Facility name"},
-          {"key": "landfill_s", "label": "Start year"},
-          {"key": "landfill_y", "label": "Currently Active"},
-          {"key": "landfill_o", "label": "Owner"}
+          {"key": "objectid", "label": "Object ID"},
+          {"key": "site___fac", "label": "Site / Facility Name"},
+          {"key": "site_owner", "label": "Site Owner"},
+          {"key": "current_de", "label": "Current Development"},
+          {"key": "historic_u", "label": "Historic Use"},
+          {"key": "nature_o_1", "label": "Contamination Type"},
+          {"key": "potential", "label": "Hazard / Controls"},
+          {"key": "heer_asses", "label": "HEER Assessment"},
+          {"key": "data_sou_1", "label": "Data Source"}
         ]
       }
     },
