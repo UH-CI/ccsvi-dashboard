@@ -44,6 +44,7 @@ export const MapDerivedFilterSection: React.FC<MapDerivedFilterSectionProps> = (
   const primary = useMetric(metric);
   const filterRange = useFilterStore((state) => state.ranges.primary);
   const filterRange2 = useFilterStore((state) => state.ranges.comparison);
+  const appliedFilter = useFilterStore((state) => state.applied);
   const exportTable = useTableExportStore((state) => state.exportTable);
 
   const isLoading = useAreaFilter().isFetching;
@@ -70,6 +71,8 @@ export const MapDerivedFilterSection: React.FC<MapDerivedFilterSectionProps> = (
   const hasCriteria = sviShown
     ? hazardIds.length > 0 || hasMetricThreshold || hasMetricThreshold2 || pointLayerIds.length > 0
     : (hazardIds.length > 0 || rasterIds.length > 0) && pointLayerIds.length > 0;
+  const hasFiltersToClear =
+    appliedFilter !== null || filterRange !== null || filterRange2 !== null;
 
   const handleApply = () => {
     if (!sviShown) {
@@ -115,12 +118,18 @@ export const MapDerivedFilterSection: React.FC<MapDerivedFilterSectionProps> = (
             </Button>
           </span>
         </Tooltip>
-        <Button size="small" onClick={onClearAll}>
-          Clear
-        </Button>
         <IconButton size="small" disabled={!exportTable} onClick={() => exportTable!()}>
           <DownloadIcon fontSize="small" />
         </IconButton>
+        <Button
+          variant="outlined"
+          size="small"
+          onClick={onClearAll}
+          disabled={!hasFiltersToClear}
+          sx={{ ml: "auto" }}
+        >
+          Clear All
+        </Button>
       </Stack>
     </Stack>
   );
