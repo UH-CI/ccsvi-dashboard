@@ -4,7 +4,7 @@
 
 
 -- ── Points ───────────────────────────────────────────────────────────────────
--- Union of all 9 point-layer GeoJSONs. layer_id matches IDs in pointLayers.ts.
+-- The points of every switched-on point layer. layer_id matches the ids in config/layers/points.json.
 
 CREATE TABLE IF NOT EXISTS points (
     id       SERIAL PRIMARY KEY,
@@ -18,8 +18,8 @@ CREATE INDEX IF NOT EXISTS idx_points_layer_id ON points (layer_id);
 
 
 -- ── Hazards ──────────────────────────────────────────────────────────────────
--- Denormalized polygon table for spatial cross-data joins.
--- hazard_id + sub_id mirror IDs in hazardLayers.ts.
+-- The shapes of every switched-on area and line layer, roads and sidewalks included.
+-- hazard_id + sub_id match the ids in config/layers/polygons.json and lines.json; sub_id is null for a layer with no sub-layers.
 
 CREATE TABLE IF NOT EXISTS hazards (
     id        SERIAL  PRIMARY KEY,

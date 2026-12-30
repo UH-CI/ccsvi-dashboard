@@ -114,7 +114,9 @@ SELECT
     MAX(CASE WHEN m.has_percentage THEN mv.percentage ELSE mv.absolute END)
         FILTER (WHERE m.key = 'commercial_harbors_count') AS commercial_harbors_count,
     MAX(CASE WHEN m.has_percentage THEN mv.percentage ELSE mv.absolute END)
-        FILTER (WHERE m.key = 'small_boat_harbors_count') AS small_boat_harbors_count
+        FILTER (WHERE m.key = 'small_boat_harbors_count') AS small_boat_harbors_count,
+    MAX(CASE WHEN m.has_percentage THEN mv.percentage ELSE mv.absolute END)
+        FILTER (WHERE m.key = 'sewage_count') AS sewage_count
 
 FROM geographies g
 LEFT JOIN metric_values mv ON mv.geoid = g.geoid
@@ -168,7 +170,9 @@ SELECT
     MAX(CASE WHEN m.has_percentage THEN mv.percentage ELSE mv.absolute END)
         FILTER (WHERE m.key = 'commercial_harbors_count_homelands') AS commercial_harbors_count_homelands,
     MAX(CASE WHEN m.has_percentage THEN mv.percentage ELSE mv.absolute END)
-        FILTER (WHERE m.key = 'small_boat_harbors_count_homelands') AS small_boat_harbors_count_homelands
+        FILTER (WHERE m.key = 'small_boat_harbors_count_homelands') AS small_boat_harbors_count_homelands,
+    MAX(CASE WHEN m.has_percentage THEN mv.percentage ELSE mv.absolute END)
+        FILTER (WHERE m.key = 'sewage_count_homelands') AS sewage_count_homelands
 
 FROM geographies g
 LEFT JOIN metric_values mv ON mv.geoid = g.geoid
