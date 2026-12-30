@@ -115,12 +115,17 @@ export const MapDerivedFilterSection: React.FC<MapDerivedFilterSectionProps> = (
             </Button>
           </span>
         </Tooltip>
-        <Button size="small" onClick={onClearAll}>
-          Clear
-        </Button>
         <IconButton size="small" disabled={!exportTable} onClick={() => exportTable!()}>
           <DownloadIcon fontSize="small" />
         </IconButton>
+        <Button
+          variant="outlined"
+          size="small"
+          onClick={onClearAll}
+          sx={{ ml: "auto" }}
+        >
+          Clear All
+        </Button>
       </Stack>
     </Stack>
   );
